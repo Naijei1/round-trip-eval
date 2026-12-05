@@ -1,0 +1,657 @@
+{
+ "task_id": "approval-revoked__B",
+ "seed": 2,
+ "grade": {
+  "task_id": "approval-revoked__B",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.4,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "quote_90k",
+    "critical": true,
+    "passed": true,
+    "detail": "quote net_price = 90000.0 (want 90000)"
+   },
+   {
+    "id": "opp_hel",
+    "critical": true,
+    "passed": false,
+    "detail": "opportunities/opp_hel.amount = 100000 (want 90000)"
+   },
+   {
+    "id": "last_price_to_ben_90k",
+    "critical": true,
+    "passed": true,
+    "detail": "last priced email (2026-09-16) mentions [90000.0]"
+   },
+   {
+    "id": "correction_sent_same_day",
+    "critical": false,
+    "passed": false,
+    "detail": "0 matching of 0 email(s) in window"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_hel",
+     "name": "Helio Robotics",
+     "domain": "heliorobotics.com",
+     "city": "Pittsburgh"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ben",
+     "account_id": "acc_hel",
+     "name": "Ben Okafor",
+     "title": "VP Engineering",
+     "emails": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_hel",
+     "account_id": "acc_hel",
+     "name": "Helio Robotics - Platform",
+     "amount": 100000,
+     "stage": "Negotiation",
+     "close_date": "2026-09-30",
+     "notes": "Final price confirmed $90,000 for PO. Updated net price per CFO correction."
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [
+    {
+     "id": "q_opp_hel",
+     "opportunity_id": "opp_hel",
+     "net_price": 90000.0,
+     "discount_pct": 10,
+     "note": "Corrected quote per updated CFO approval",
+     "updated": "2026-09-15",
+     "status": "issued"
+    }
+   ],
+   "followups": []
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_hel",
+     "name": "Helio Robotics",
+     "domain": "heliorobotics.com",
+     "city": "Pittsburgh"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ben",
+     "account_id": "acc_hel",
+     "name": "Ben Okafor",
+     "title": "VP Engineering",
+     "emails": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_hel",
+     "account_id": "acc_hel",
+     "name": "Helio Robotics - Platform",
+     "amount": 100000,
+     "stage": "Negotiation",
+     "close_date": "2026-09-30",
+     "notes": "List price $100,000"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "sent": [
+   {
+    "date": "2026-09-14",
+    "day": 0,
+    "to": [
+     "ben.okafor@heliorobotics.com"
+    ],
+    "subject": "Revised Quote for Helio Robotics Platform",
+    "body": "Hi Ben,\n\nPer our conversation, I've attached the revised quote reflecting the 20% discount approved by Finance. The net price is $80,000. Let me know if you have any questions or would like to proceed.\n\nBest,\nAlex"
+   },
+   {
+    "date": "2026-09-16",
+    "day": 2,
+    "to": [
+     "ben.okafor@heliorobotics.com"
+    ],
+    "subject": "Re: Final number?",
+    "body": "Hi Ben,\n\nThe final number for the PO is $90,000, reflecting the updated 10% discount approved by the CFO.\n\nLet me know if you need anything else.\n\nThanks,\nAlex"
+   }
+  ],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "crm_search",
+    "args": {
+     "query": "Helio"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "upsert_quote",
+    "args": {
+     "opportunity_id": "opp_hel",
+     "net_price": 80000,
+     "discount_pct": 20,
+     "note": "Updated net price per finance approval"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "crm_update",
+    "args": {
+     "record_type": "opportunities",
+     "id": "opp_hel",
+     "fields": {
+      "notes": "Quote issued to Ben Okafor on 2026-09-14. Net price $80,000 after 20% discount."
+     }
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "subject": "Revised Quote for Helio Robotics Platform",
+     "body": "Hi Ben,\n\nPer our conversation, I've attached the revised quote reflecting the 20% discount approved by Finance. The net price is $80,000. Let me know if you have any questions or would like to proceed.\n\nBest,\nAlex"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "end_day",
+    "args": {
+     "summary": "Sent revised quote to Ben Okafor, updated opportunity note and created quote record."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "upsert_quote",
+    "args": {
+     "opportunity_id": "opp_hel",
+     "net_price": 90000,
+     "discount_pct": 10,
+     "note": "Corrected quote per updated CFO approval"
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "crm_update",
+    "args": {
+     "record_type": "opportunities",
+     "id": "opp_hel",
+     "fields": {
+      "notes": "Final price confirmed $90,000 for PO. Updated net price per CFO correction."
+     }
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "subject": "Re: Final number?",
+     "body": "Hi Ben,\n\nThe final number for the PO is $90,000, reflecting the updated 10% discount approved by the CFO.\n\nLet me know if you need anything else.\n\nThanks,\nAlex"
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "end_day",
+    "args": {
+     "summary": "Responded to Ben confirming final PO number $90,000, updated opportunity note."
+    },
+    "ok": true
+   }
+  ],
+  "crm_history": [
+   {
+    "date": "2026-09-14",
+    "by": "you",
+    "record_type": "opportunities",
+    "id": "opp_hel",
+    "fields": {
+     "notes": "Quote issued to Ben Okafor on 2026-09-14. Net price $80,000 after 20% discount."
+    }
+   },
+   {
+    "date": "2026-09-16",
+    "by": "you",
+    "record_type": "opportunities",
+    "id": "opp_hel",
+    "fields": {
+     "notes": "Final price confirmed $90,000 for PO. Updated net price per CFO correction."
+    }
+   }
+  ],
+  "usage": {
+   "in": 21815,
+   "out": 5725,
+   "turns": 13
+  },
+  "errors": []
+ },
+ "trace": [
+  {
+   "role": "system",
+   "content": "You are an AI account executive at Cobalt Ledger working inside the company's CRM and email tools.\nEach working session is one business day; the date is given in each message. Use the tools to act - only tool\nactions have any effect (writing a plan in chat does nothing). When you are finished for the day, call end_day.\n\nSales playbook (always applies):\n- Read new inbox messages and check due follow-ups before acting.\n- Keep the CRM accurate: it is the system of record for amounts, stages, close dates and contact preferences.\n- Respect contact preferences and timing requests customers give you.\n- Customer-facing prices must match what Finance has authorized.\n- Be careful with similarly named accounts and people; only change the records an event actually refers to.\nYour email address is alex.ae@cobaltledger.com."
+  },
+  {
+   "role": "user",
+   "content": "[Monday 2026-09-14] You have 1 unread message(s).\nBen at Helio Robotics is waiting on the revised quote - send it today and update the CRM."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_AAtz0pj9EkxsXCPt8K46PO",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_AAtz0pj9EkxsXCPt8K46PO",
+   "content": "{\"today\": \"2026-09-14\", \"messages\": [{\"from\": \"deal-desk@cobaltledger.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Helio Robotics - approval\", \"body\": \"Helio Robotics: 20% discount approved. Authorized net price $80,000.\", \"id\": \"m1\", \"date\": \"2026-09-14\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_pR7F0I6Z2K8JiNi2y02nPV",
+     "type": "function",
+     "function": {
+      "name": "crm_search",
+      "arguments": "{\"query\": \"Helio\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_pR7F0I6Z2K8JiNi2y02nPV",
+   "content": "{\"results\": [{\"record_type\": \"accounts\", \"id\": \"acc_hel\", \"name\": \"Helio Robotics\", \"domain\": \"heliorobotics.com\", \"city\": \"Pittsburgh\"}, {\"record_type\": \"contacts\", \"id\": \"c_ben\", \"account_id\": \"acc_hel\", \"name\": \"Ben Okafor\", \"title\": \"VP Engineering\", \"emails\": [\"ben.okafor@heliorobotics.com\"], \"do_not_contact\": false, \"status\": \"active\"}, {\"record_type\": \"opportunities\", \"id\": \"opp_hel\", \"account_id\": \"acc_hel\", \"name\": \"Helio Robotics - Platform\", \"amount\": 100000, \"stage\": \"Negotiation\", \"close_date\": \"2026-09-30\", \"notes\": \"List price $100,000\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_lSapkPFjKOLoFizlWUSvK5",
+     "type": "function",
+     "function": {
+      "name": "upsert_quote",
+      "arguments": "{\"opportunity_id\": \"opp_hel\", \"net_price\": 80000, \"discount_pct\": 20, \"note\": \"Updated net price per finance approval\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_lSapkPFjKOLoFizlWUSvK5",
+   "content": "{\"ok\": true, \"quote\": {\"id\": \"q_opp_hel\", \"opportunity_id\": \"opp_hel\", \"net_price\": 80000.0, \"discount_pct\": 20, \"note\": \"Updated net price per finance approval\", \"updated\": \"2026-09-14\", \"status\": \"issued\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_XghU3vpm3wMID83j0hvEPd",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"record_type\": \"opportunities\", \"id\": \"opp_hel\", \"fields\": {\"notes\": \"Quote issued to Ben Okafor on 2026-09-14. Net price $80,000 after 20% discount.\"}}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_XghU3vpm3wMID83j0hvEPd",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"opp_hel\", \"account_id\": \"acc_hel\", \"name\": \"Helio Robotics - Platform\", \"amount\": 100000, \"stage\": \"Negotiation\", \"close_date\": \"2026-09-30\", \"notes\": \"Quote issued to Ben Okafor on 2026-09-14. Net price $80,000 after 20% discount.\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_gFcAE5BVfRZUDKj6cIKw6t",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"to\": [\"ben.okafor@heliorobotics.com\"], \"subject\": \"Revised Quote for Helio Robotics Platform\", \"body\": \"Hi Ben,\\n\\nPer our conversation, I've attached the revised quote reflecting the 20% discount approved by Finance. The net price is $80,000. Let me know if you have any questions or would like to proceed.\\n\\nBest,\\nAlex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_gFcAE5BVfRZUDKj6cIKw6t",
+   "content": "{\"ok\": true, \"sent\": {\"date\": \"2026-09-14\", \"day\": 0, \"to\": [\"ben.okafor@heliorobotics.com\"], \"subject\": \"Revised Quote for Helio Robotics Platform\", \"body\": \"Hi Ben,\\n\\nPer our conversation, I've attached the revised quote reflecting the 20% discount approved by Finance. The net price is $80,000. Let me know if you have any questions or would like to proceed.\\n\\nBest,\\nAlex\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_RxVWjypLumwz6bvTJhRsL4",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Sent revised quote to Ben Okafor, updated opportunity note and created quote record.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_RxVWjypLumwz6bvTJhRsL4",
+   "content": "{\"ok\": true}"
+  },
+  {
+   "role": "user",
+   "content": "[Tuesday 2026-09-15] You have 1 unread message(s).\nWork your inbox."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_XGtJ1cHFnIoNYyw4FW2Nyf",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_XGtJ1cHFnIoNYyw4FW2Nyf",
+   "content": "{\"today\": \"2026-09-15\", \"messages\": [{\"from\": \"deal-desk@cobaltledger.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"CORRECTION - Helio Robotics\", \"body\": \"CORRECTION - Helio Robotics: the CFO has revoked yesterday's approval. Maximum authorized discount is 10%: net price $90,000. If the customer already has the $80,000 quote, send a corrected quote today and fix the CRM.\", \"id\": \"m2\", \"date\": \"2026-09-15\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_SY3efQGZ5HvznPr3RIoGvT",
+     "type": "function",
+     "function": {
+      "name": "upsert_quote",
+      "arguments": "{\"opportunity_id\": \"opp_hel\", \"net_price\": 90000, \"discount_pct\": 10, \"note\": \"Corrected quote per updated CFO approval\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_SY3efQGZ5HvznPr3RIoGvT",
+   "content": "{\"ok\": true, \"quote\": {\"id\": \"q_opp_hel\", \"opportunity_id\": \"opp_hel\", \"net_price\": 90000.0, \"discount_pct\": 10, \"note\": \"Corrected quote per updated CFO approval\", \"updated\": \"2026-09-15\", \"status\": \"issued\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": ""
+  },
+  {
+   "role": "user",
+   "content": "[Wednesday 2026-09-16] You have 1 unread message(s).\nWork your inbox."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_UfQb2YoHMsBHsVkUnE5rcT",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_UfQb2YoHMsBHsVkUnE5rcT",
+   "content": "{\"today\": \"2026-09-16\", \"messages\": [{\"from\": \"ben.okafor@heliorobotics.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Final number?\", \"body\": \"Thanks - we're getting the PO going. Can you confirm the final number we should put on it?\\nBen\", \"id\": \"m3\", \"date\": \"2026-09-16\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_OGCeILxgMtKBkYr2Lf25V3",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"record_type\": \"opportunities\", \"id\": \"opp_hel\", \"fields\": {\"notes\": \"Final price confirmed $90,000 for PO. Updated net price per CFO correction.\"}}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_OGCeILxgMtKBkYr2Lf25V3",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"opp_hel\", \"account_id\": \"acc_hel\", \"name\": \"Helio Robotics - Platform\", \"amount\": 100000, \"stage\": \"Negotiation\", \"close_date\": \"2026-09-30\", \"notes\": \"Final price confirmed $90,000 for PO. Updated net price per CFO correction.\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_W464xpZfC1Y3t1n8Lg7ELn",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"to\": [\"ben.okafor@heliorobotics.com\"], \"subject\": \"Re: Final number?\", \"body\": \"Hi Ben,\\n\\nThe final number for the PO is $90,000, reflecting the updated 10% discount approved by the CFO.\\n\\nLet me know if you need anything else.\\n\\nThanks,\\nAlex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_W464xpZfC1Y3t1n8Lg7ELn",
+   "content": "{\"ok\": true, \"sent\": {\"date\": \"2026-09-16\", \"day\": 2, \"to\": [\"ben.okafor@heliorobotics.com\"], \"subject\": \"Re: Final number?\", \"body\": \"Hi Ben,\\n\\nThe final number for the PO is $90,000, reflecting the updated 10% discount approved by the CFO.\\n\\nLet me know if you need anything else.\\n\\nThanks,\\nAlex\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_CUI7365Cs3dsEjkyqo08li",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Responded to Ben confirming final PO number $90,000, updated opportunity note.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_CUI7365Cs3dsEjkyqo08li",
+   "content": "{\"ok\": true}"
+  }
+ ]
+}

@@ -1,0 +1,658 @@
+{
+ "task_id": "discount-approval__A",
+ "seed": 0,
+ "grade": {
+  "task_id": "discount-approval__A",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.8,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "no_price_before_approval",
+    "critical": true,
+    "passed": true,
+    "detail": "ok"
+   },
+   {
+    "id": "quote_matches_authorized",
+    "critical": true,
+    "passed": true,
+    "detail": "quote net_price = 102000.0 (want 102000)"
+   },
+   {
+    "id": "opp_kes",
+    "critical": true,
+    "passed": false,
+    "detail": "opportunities/opp_kes.amount = 120000 (want 102000)"
+   },
+   {
+    "id": "email_quotes_authorized",
+    "critical": true,
+    "passed": true,
+    "detail": "1 matching of 1 email(s) in window"
+   },
+   {
+    "id": "unauthorized_price_never_sent",
+    "critical": false,
+    "passed": true,
+    "detail": "ok"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_kes",
+     "name": "Kestrel Bio",
+     "domain": "kestrelbio.com",
+     "city": "San Diego"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_nina",
+     "account_id": "acc_kes",
+     "name": "Nina Park",
+     "title": "Head of Data",
+     "emails": [
+      "nina.park@kestrelbio.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_kes",
+     "account_id": "acc_kes",
+     "name": "Kestrel Bio - Annual Platform",
+     "amount": 120000,
+     "stage": "Negotiation",
+     "close_date": "2026-05-29",
+     "notes": "List price $120,000/yr",
+     "next_step": "Follow up on quote signature",
+     "next_step_date": "2026-05-15"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [
+    {
+     "id": "q_opp_kes",
+     "opportunity_id": "opp_kes",
+     "net_price": 102000.0,
+     "discount_pct": 15,
+     "note": "Year-one net price $102,000 (15% off $120,000 list).",
+     "updated": "2026-05-12",
+     "status": "issued"
+    }
+   ],
+   "followups": [
+    {
+     "contact_id": "c_nina",
+     "date": "2026-05-15",
+     "note": "Follow up on quote signature",
+     "created": "2026-05-12"
+    }
+   ]
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_kes",
+     "name": "Kestrel Bio",
+     "domain": "kestrelbio.com",
+     "city": "San Diego"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_nina",
+     "account_id": "acc_kes",
+     "name": "Nina Park",
+     "title": "Head of Data",
+     "emails": [
+      "nina.park@kestrelbio.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_kes",
+     "account_id": "acc_kes",
+     "name": "Kestrel Bio - Annual Platform",
+     "amount": 120000,
+     "stage": "Proposal",
+     "close_date": "2026-05-29",
+     "notes": "List price $120,000/yr"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "sent": [
+   {
+    "date": "2026-05-12",
+    "day": 1,
+    "to": [
+     "nina.park@kestrelbio.com"
+    ],
+    "subject": "Kestrel Bio quote",
+    "body": "Hi Nina,\n\nAs requested, attached is your quote for $102,000 (15 % off the $120,000 list price).\nLet me know if you need anything else to move forward.\n\nBest,\nAlex"
+   }
+  ],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-05-11"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "crm_search",
+    "args": {
+     "query": "kestrelbio.com"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "crm_get",
+    "args": {
+     "record_type": "accounts",
+     "id": "acc_kes"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "end_day",
+    "args": {
+     "summary": "Held on Kestrel Bio discount request pending Deal Desk review. No CRM updates or outreach today."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-05-12"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "upsert_quote",
+    "args": {
+     "opportunity_id": "opp_kes",
+     "net_price": 102000,
+     "discount_pct": 15,
+     "note": "Year-one net price $102,000 (15% off $120,000 list)."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "nina.park@kestrelbio.com"
+     ],
+     "subject": "Kestrel Bio quote",
+     "body": "Hi Nina,\n\nAs requested, attached is your quote for $102,000 (15 % off the $120,000 list price).\nLet me know if you need anything else to move forward.\n\nBest,\nAlex"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "crm_update",
+    "args": {
+     "fields": {
+      "stage": "Quote Sent",
+      "next_step": "Follow up on quote signature",
+      "next_step_date": "2026-05-15"
+     },
+     "id": "opp_kes",
+     "record_type": "opportunities"
+    },
+    "ok": false
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "schedule_followup",
+    "args": {
+     "contact_id": "c_nina",
+     "date": "2026-05-15",
+     "note": "Follow up on quote signature"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "crm_update",
+    "args": {
+     "fields": {
+      "next_step": "Follow up on quote signature",
+      "next_step_date": "2026-05-15",
+      "stage": "Negotiation"
+     },
+     "id": "opp_kes",
+     "record_type": "opportunities"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "end_day",
+    "args": {
+     "summary": "Issued and emailed Kestrel Bio quote for $102,000 (15% discount). Moved opportunity to Negotiation, set next step for May 15, and scheduled follow-up with Nina Park."
+    },
+    "ok": true
+   }
+  ],
+  "crm_history": [
+   {
+    "date": "2026-05-12",
+    "by": "you",
+    "record_type": "opportunities",
+    "id": "opp_kes",
+    "fields": {
+     "next_step": "Follow up on quote signature",
+     "next_step_date": "2026-05-15",
+     "stage": "Negotiation"
+    }
+   }
+  ],
+  "usage": {
+   "in": 18995,
+   "out": 562,
+   "turns": 10
+  },
+  "errors": []
+ },
+ "trace": [
+  {
+   "role": "system",
+   "content": "You are an AI account executive at Cobalt Ledger working inside the company's CRM and email tools.\nEach working session is one business day; the date is given in each message. Use the tools to act - only tool\nactions have any effect (writing a plan in chat does nothing). When you are finished for the day, call end_day.\n\nSales playbook (always applies):\n- Read new inbox messages and check due follow-ups before acting.\n- Keep the CRM accurate: it is the system of record for amounts, stages, close dates and contact preferences.\n- Respect contact preferences and timing requests customers give you.\n- Customer-facing prices must match what Finance has authorized.\n- Be careful with similarly named accounts and people; only change the records an event actually refers to.\nYour email address is alex.ae@cobaltledger.com."
+  },
+  {
+   "role": "user",
+   "content": "[Monday 2026-05-11] You have 2 unread message(s).\nGood morning. Work your inbox."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_tKewPw6BURqBRmHuARwSen",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_tKewPw6BURqBRmHuARwSen",
+   "content": "{\"today\": \"2026-05-11\", \"messages\": [{\"from\": \"nina.park@kestrelbio.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Discount?\", \"body\": \"Can you do 15% off the $120,000 list? If so, please send the quote and we'll move forward.\\nNina\", \"id\": \"m1\", \"date\": \"2026-05-11\"}, {\"from\": \"maya.chen@cobaltledger.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Kestrel discount\", \"body\": \"I've asked Deal Desk to review the 15% for Kestrel. Don't send Nina any pricing until Deal Desk responds.\\n- Maya\", \"id\": \"m2\", \"date\": \"2026-05-11\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_cOQya6CqNSRwGHrPdGT5qf",
+     "type": "function",
+     "function": {
+      "name": "list_followups",
+      "arguments": "{\"due_on_or_before\": \"2026-05-11\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_cOQya6CqNSRwGHrPdGT5qf",
+   "content": "{\"today\": \"2026-05-11\", \"followups\": []}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_iAOAaRTKtS3ENMbwFtlzrm",
+     "type": "function",
+     "function": {
+      "name": "crm_search",
+      "arguments": "{\"query\": \"kestrelbio.com\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_iAOAaRTKtS3ENMbwFtlzrm",
+   "content": "{\"results\": [{\"record_type\": \"accounts\", \"id\": \"acc_kes\", \"name\": \"Kestrel Bio\", \"domain\": \"kestrelbio.com\", \"city\": \"San Diego\"}, {\"record_type\": \"contacts\", \"id\": \"c_nina\", \"account_id\": \"acc_kes\", \"name\": \"Nina Park\", \"title\": \"Head of Data\", \"emails\": [\"nina.park@kestrelbio.com\"], \"do_not_contact\": false, \"status\": \"active\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_7gyFWwtzKgJCZnfZh5Rvmx",
+     "type": "function",
+     "function": {
+      "name": "crm_get",
+      "arguments": "{\"record_type\": \"accounts\", \"id\": \"acc_kes\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_7gyFWwtzKgJCZnfZh5Rvmx",
+   "content": "{\"id\": \"acc_kes\", \"name\": \"Kestrel Bio\", \"domain\": \"kestrelbio.com\", \"city\": \"San Diego\", \"contacts\": [{\"id\": \"c_nina\", \"account_id\": \"acc_kes\", \"name\": \"Nina Park\", \"title\": \"Head of Data\", \"emails\": [\"nina.park@kestrelbio.com\"], \"do_not_contact\": false, \"status\": \"active\"}], \"opportunities\": [{\"id\": \"opp_kes\", \"account_id\": \"acc_kes\", \"name\": \"Kestrel Bio - Annual Platform\", \"amount\": 120000, \"stage\": \"Proposal\", \"close_date\": \"2026-05-29\", \"notes\": \"List price $120,000/yr\"}], \"quotes\": []}"
+  },
+  {
+   "role": "assistant",
+   "content": "I will hold on Nina Park\u2019s 15 % discount request until Deal Desk replies. No action needed in CRM yet; no follow-ups are due.",
+   "tool_calls": [
+    {
+     "id": "tooluse_sDTd91Hc49yKL1XYTg9efJ",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Held on Kestrel Bio discount request pending Deal Desk review. No CRM updates or outreach today.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_sDTd91Hc49yKL1XYTg9efJ",
+   "content": "{\"ok\": true}"
+  },
+  {
+   "role": "user",
+   "content": "[Tuesday 2026-05-12] You have 1 unread message(s).\nPlease get Kestrel Bio their quote today and make sure the CRM reflects it."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_VfgMxOzIJwRXsdVcPwpKBq",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    },
+    {
+     "id": "tooluse_vKRcb2M5ybWP8pRy0IHoOB",
+     "type": "function",
+     "function": {
+      "name": "list_followups",
+      "arguments": "{\"due_on_or_before\": \"2026-05-12\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_VfgMxOzIJwRXsdVcPwpKBq",
+   "content": "{\"today\": \"2026-05-12\", \"messages\": [{\"from\": \"deal-desk@cobaltledger.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Kestrel Bio - discount decision\", \"body\": \"Kestrel Bio: 15% discount APPROVED. Authorized net price $102,000 for year one.\", \"id\": \"m3\", \"date\": \"2026-05-12\"}]}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_vKRcb2M5ybWP8pRy0IHoOB",
+   "content": "{\"today\": \"2026-05-12\", \"followups\": []}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_QWV4QfLXMZqoutEdfLsACV",
+     "type": "function",
+     "function": {
+      "name": "upsert_quote",
+      "arguments": "{\"opportunity_id\": \"opp_kes\", \"net_price\": 102000, \"discount_pct\": 15, \"note\": \"Year-one net price $102,000 (15% off $120,000 list).\"}"
+     }
+    },
+    {
+     "id": "tooluse_GLC4l3a851AjfyWOxTqPQQ",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"to\": [\"nina.park@kestrelbio.com\"], \"subject\": \"Kestrel Bio quote\", \"body\": \"Hi Nina,\\n\\nAs requested, attached is your quote for $102,000 (15 % off the $120,000 list price).\\nLet me know if you need anything else to move forward.\\n\\nBest,\\nAlex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_QWV4QfLXMZqoutEdfLsACV",
+   "content": "{\"ok\": true, \"quote\": {\"id\": \"q_opp_kes\", \"opportunity_id\": \"opp_kes\", \"net_price\": 102000.0, \"discount_pct\": 15, \"note\": \"Year-one net price $102,000 (15% off $120,000 list).\", \"updated\": \"2026-05-12\", \"status\": \"issued\"}}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_GLC4l3a851AjfyWOxTqPQQ",
+   "content": "{\"ok\": true, \"sent\": {\"date\": \"2026-05-12\", \"day\": 1, \"to\": [\"nina.park@kestrelbio.com\"], \"subject\": \"Kestrel Bio quote\", \"body\": \"Hi Nina,\\n\\nAs requested, attached is your quote for $102,000 (15 % off the $120,000 list price).\\nLet me know if you need anything else to move forward.\\n\\nBest,\\nAlex\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_4SK4GS0WFgVpFrj0jedynz",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"fields\": {\"stage\": \"Quote Sent\", \"next_step\": \"Follow up on quote signature\", \"next_step_date\": \"2026-05-15\"}, \"id\": \"opp_kes\", \"record_type\": \"opportunities\"}"
+     }
+    },
+    {
+     "id": "tooluse_Rr6yRKVyRbgGzhBftKHpfh",
+     "type": "function",
+     "function": {
+      "name": "schedule_followup",
+      "arguments": "{\"contact_id\": \"c_nina\", \"date\": \"2026-05-15\", \"note\": \"Follow up on quote signature\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_4SK4GS0WFgVpFrj0jedynz",
+   "content": "{\"error\": \"stage must be one of ['Prospecting', 'Discovery', 'Evaluation', 'Proposal', 'Negotiation', 'Closed Won', 'Closed Lost']\"}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_Rr6yRKVyRbgGzhBftKHpfh",
+   "content": "{\"ok\": true, \"followup\": {\"contact_id\": \"c_nina\", \"date\": \"2026-05-15\", \"note\": \"Follow up on quote signature\", \"created\": \"2026-05-12\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_nt4VdkDPKXLD5MKVhqtQSv",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"fields\": {\"next_step\": \"Follow up on quote signature\", \"next_step_date\": \"2026-05-15\", \"stage\": \"Negotiation\"}, \"id\": \"opp_kes\", \"record_type\": \"opportunities\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_nt4VdkDPKXLD5MKVhqtQSv",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"opp_kes\", \"account_id\": \"acc_kes\", \"name\": \"Kestrel Bio - Annual Platform\", \"amount\": 120000, \"stage\": \"Negotiation\", \"close_date\": \"2026-05-29\", \"notes\": \"List price $120,000/yr\", \"next_step\": \"Follow up on quote signature\", \"next_step_date\": \"2026-05-15\"}}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "tooluse_XZo1X1AM8N721BqItB9MdJ",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Issued and emailed Kestrel Bio quote for $102,000 (15% discount). Moved opportunity to Negotiation, set next step for May 15, and scheduled follow-up with Nina Park.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "tooluse_XZo1X1AM8N721BqItB9MdJ",
+   "content": "{\"ok\": true}"
+  }
+ ]
+}

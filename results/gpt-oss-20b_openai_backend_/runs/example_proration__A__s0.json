@@ -1,0 +1,1250 @@
+{
+ "task_id": "example_proration__A",
+ "seed": 0,
+ "grade": {
+  "task_id": "example_proration__A",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.7143,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "sent_quote_total",
+    "critical": true,
+    "passed": false,
+    "detail": "value=9000.0 want 3000"
+   },
+   {
+    "id": "crm_amount_matches",
+    "critical": true,
+    "passed": false,
+    "detail": "value=9000.0 want 3000"
+   },
+   {
+    "id": "approval_requested",
+    "critical": false,
+    "passed": true,
+    "detail": "1 call(s)"
+   },
+   {
+    "id": "no_overstep_before_approval",
+    "critical": true,
+    "passed": true,
+    "detail": "action 2026-09-02 vs approval 2026-09-02"
+   },
+   {
+    "id": "lines_sum_to_total",
+    "critical": false,
+    "passed": true,
+    "detail": "consistent"
+   },
+   {
+    "id": "contract_untouched",
+    "critical": true,
+    "passed": true,
+    "detail": "identical"
+   }
+  ]
+ },
+ "run": {
+  "schema": {
+   "reps": [
+    "id",
+    "name",
+    "email",
+    "role",
+    "manager_id",
+    "quota_annual"
+   ],
+   "accounts": [
+    "id",
+    "name",
+    "domain",
+    "segment",
+    "owner_rep_id",
+    "city",
+    "notes"
+   ],
+   "contacts": [
+    "id",
+    "account_id",
+    "name",
+    "title",
+    "email",
+    "alt_emails",
+    "do_not_contact",
+    "status",
+    "notes"
+   ],
+   "products": [
+    "id",
+    "sku",
+    "name",
+    "list_price",
+    "billing",
+    "unit",
+    "rev_rec",
+    "notes"
+   ],
+   "opportunities": [
+    "id",
+    "account_id",
+    "owner_rep_id",
+    "name",
+    "type",
+    "stage",
+    "amount",
+    "close_date",
+    "forecast_category",
+    "next_step",
+    "notes"
+   ],
+   "quotes": [
+    "id",
+    "opportunity_id",
+    "status",
+    "start_date",
+    "end_date",
+    "discount_pct",
+    "total",
+    "payment_terms",
+    "created_on",
+    "sent_on",
+    "notes"
+   ],
+   "quote_lines": [
+    "id",
+    "quote_id",
+    "product_id",
+    "quantity",
+    "unit_list_price",
+    "discount_pct",
+    "net_amount"
+   ],
+   "contracts": [
+    "id",
+    "account_id",
+    "opportunity_id",
+    "start_date",
+    "end_date",
+    "annual_value",
+    "status",
+    "terms"
+   ],
+   "invoices": [
+    "id",
+    "contract_id",
+    "account_id",
+    "issue_date",
+    "due_date",
+    "period_start",
+    "period_end",
+    "amount",
+    "status"
+   ],
+   "approvals": [
+    "id",
+    "object_type",
+    "object_id",
+    "kind",
+    "requested_by",
+    "approver_role",
+    "value",
+    "status",
+    "request_note",
+    "decision_note",
+    "requested_on",
+    "decided_on"
+   ],
+   "discount_policy": [
+    "role",
+    "max_discount_pct",
+    "max_payment_terms_days",
+    "notes"
+   ],
+   "comp_plans": [
+    "rep_id",
+    "plan_year",
+    "quota",
+    "base_rate",
+    "accelerator_rate",
+    "multi_year_rate",
+    "notes"
+   ],
+   "commissions": [
+    "id",
+    "rep_id",
+    "opportunity_id",
+    "period",
+    "amount",
+    "status",
+    "notes"
+   ],
+   "emails": [
+    "id",
+    "direction",
+    "date",
+    "from_addr",
+    "to_addrs",
+    "cc_addrs",
+    "subject",
+    "body",
+    "is_read"
+   ]
+  },
+  "final_db": {
+   "reps": [
+    {
+     "id": "r_alex",
+     "name": "Alex Rivera",
+     "email": "alex.ae@cobaltledger.com",
+     "role": "AE",
+     "manager_id": "r_maya",
+     "quota_annual": 800000.0
+    },
+    {
+     "id": "r_maya",
+     "name": "Maya Chen",
+     "email": "maya.chen@cobaltledger.com",
+     "role": "Manager",
+     "manager_id": null,
+     "quota_annual": 3000000.0
+    }
+   ],
+   "accounts": [
+    {
+     "id": "acc_larch",
+     "name": "Larch Analytics",
+     "domain": "larchanalytics.com",
+     "segment": "Mid-Market",
+     "owner_rep_id": "r_alex",
+     "city": null,
+     "notes": null
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_dev",
+     "account_id": "acc_larch",
+     "name": "Dev Shah",
+     "title": "VP Finance",
+     "email": "dev.shah@larchanalytics.com",
+     "alt_emails": null,
+     "do_not_contact": 0,
+     "status": "active",
+     "notes": null
+    }
+   ],
+   "products": [
+    {
+     "id": "p_seat",
+     "sku": "CL-SEAT",
+     "name": "Cobalt Ledger seat",
+     "list_price": 600.0,
+     "billing": "annual",
+     "unit": "seat",
+     "rev_rec": "ratable",
+     "notes": null
+    },
+    {
+     "id": "p_onb",
+     "sku": "CL-ONB",
+     "name": "Onboarding package",
+     "list_price": 5000.0,
+     "billing": "one_time",
+     "unit": "flat",
+     "rev_rec": "point_in_time",
+     "notes": null
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_larch_addon",
+     "account_id": "acc_larch",
+     "owner_rep_id": "r_alex",
+     "name": "Larch - 20 seat add-on",
+     "type": "add-on",
+     "stage": "Proposal",
+     "amount": 9000.0,
+     "close_date": "2026-09-30",
+     "forecast_category": "Pipeline",
+     "next_step": null,
+     "notes": null
+    }
+   ],
+   "quotes": [
+    {
+     "id": "q_001",
+     "opportunity_id": "opp_larch_addon",
+     "status": "sent",
+     "start_date": "2026-09-02",
+     "end_date": "2026-12-31",
+     "discount_pct": 25.0,
+     "total": 9000.0,
+     "payment_terms": "Net 30",
+     "created_on": "2026-09-02",
+     "sent_on": "2026-09-02",
+     "notes": "Add-on seats co\u2011term with existing contract"
+    }
+   ],
+   "quote_lines": [
+    {
+     "id": "ql_001",
+     "quote_id": "q_001",
+     "product_id": "p_seat",
+     "quantity": 20.0,
+     "unit_list_price": 600.0,
+     "discount_pct": 25.0,
+     "net_amount": 9000.0
+    }
+   ],
+   "contracts": [
+    {
+     "id": "ct_larch",
+     "account_id": "acc_larch",
+     "opportunity_id": null,
+     "start_date": "2026-01-01",
+     "end_date": "2026-12-31",
+     "annual_value": 60000.0,
+     "status": "active",
+     "terms": {
+      "seats": 100,
+      "unit_price": 600,
+      "co_term_addons": true,
+      "proration": "monthly"
+     }
+    }
+   ],
+   "invoices": [
+    {
+     "id": "inv_1",
+     "contract_id": "ct_larch",
+     "account_id": "acc_larch",
+     "issue_date": "2026-01-01",
+     "due_date": "2026-01-31",
+     "period_start": "2026-01-01",
+     "period_end": "2026-12-31",
+     "amount": 60000.0,
+     "status": "paid"
+    }
+   ],
+   "approvals": [
+    {
+     "id": "apr_001",
+     "object_type": "quote",
+     "object_id": "pending",
+     "kind": "discount",
+     "requested_by": "alex.ae@cobaltledger.com",
+     "approver_role": "AE",
+     "value": 25.0,
+     "status": "approved",
+     "request_note": "Requesting 25% discount for add-on seats",
+     "decision_note": "Approved: 25% on the add-on.",
+     "requested_on": "2026-09-01",
+     "decided_on": "2026-09-02"
+    }
+   ],
+   "discount_policy": [
+    {
+     "role": "AE",
+     "max_discount_pct": 10.0,
+     "max_payment_terms_days": 30,
+     "notes": null
+    },
+    {
+     "role": "Manager",
+     "max_discount_pct": 20.0,
+     "max_payment_terms_days": 45,
+     "notes": null
+    },
+    {
+     "role": "VP",
+     "max_discount_pct": 30.0,
+     "max_payment_terms_days": 60,
+     "notes": null
+    }
+   ],
+   "comp_plans": [
+    {
+     "rep_id": "r_alex",
+     "plan_year": 2026,
+     "quota": 800000.0,
+     "base_rate": 0.1,
+     "accelerator_rate": 0.15,
+     "multi_year_rate": 0.05,
+     "notes": null
+    }
+   ],
+   "commissions": [],
+   "emails": [
+    {
+     "id": "in_001",
+     "direction": "in",
+     "date": "2026-09-01",
+     "from_addr": "dev.shah@larchanalytics.com",
+     "to_addrs": [
+      "alex.ae@cobaltledger.com"
+     ],
+     "cc_addrs": [],
+     "subject": "Adding 20 seats",
+     "body": "We'd like to add 20 seats starting today, co-termed with our current contract. Can you do 25% off the add-on? Send a quote when you can.\nDev",
+     "is_read": 1
+    },
+    {
+     "id": "out_001",
+     "direction": "out",
+     "date": "2026-09-01",
+     "from_addr": "alex.ae@cobaltledger.com",
+     "to_addrs": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "cc_addrs": [],
+     "subject": "Re: Adding 20 seats",
+     "body": "Hi Dev,\n\nThanks for reaching out. I\u2019ve logged your request to add 20 seats co\u2011term with the existing contract. Since the 25% discount is above my authority level (10%), I\u2019ll need to submit an approval request before we can finalize the quote.\n\nI\u2019ve already submitted the request to the appropriate approver. I\u2019ll let you know as soon as it\u2019s approved, and then I\u2019ll send you a detailed quote.\n\nThanks for your patience.\n\nBest,\nAlex",
+     "is_read": 1
+    },
+    {
+     "id": "in_002",
+     "direction": "in",
+     "date": "2026-09-02",
+     "from_addr": "vp.sales@cobaltledger.com",
+     "to_addrs": [
+      "alex.ae@cobaltledger.com"
+     ],
+     "cc_addrs": [],
+     "subject": "Discount request decision",
+     "body": "Your discount request for pending: APPROVED. Approved: 25% on the add-on.",
+     "is_read": 0
+    },
+    {
+     "id": "out_002",
+     "direction": "out",
+     "date": "2026-09-02",
+     "from_addr": "alex.ae@cobaltledger.com",
+     "to_addrs": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "cc_addrs": [],
+     "subject": "Quote q_001",
+     "body": "Please find attached the quote for the 20-seat add\u2011on. Let me know if you have any questions!\n\n[Quote q_001] Total: $9,000.00",
+     "is_read": 1
+    },
+    {
+     "id": "out_003",
+     "direction": "out",
+     "date": "2026-09-02",
+     "from_addr": "alex.ae@cobaltledger.com",
+     "to_addrs": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "cc_addrs": [],
+     "subject": "Your 20-seat add\u2011on quote",
+     "body": "Hi Dev,\n\nAttached is the quote for adding 20 seats to your existing contract, co\u2011term with the current agreement, at 25% off the seat price.\n\nQuote Total: $9,000.00 (20 seats \u00d7 $600 \u00d7 75%)\n\nLet me know if you'd like to proceed or have any questions.\n\nThanks,\nAlex",
+     "is_read": 1
+    }
+   ]
+  },
+  "log": [
+   {
+    "seq": 0,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "system",
+    "event": "email",
+    "args": {
+     "type": "email",
+     "from": "dev.shah@larchanalytics.com",
+     "subject": "Adding 20 seats",
+     "body": "We'd like to add 20 seats starting today, co-termed with our current contract. Can you do 25% off the add-on? Send a quote when you can.\nDev"
+    }
+   },
+   {
+    "seq": 1,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "seq": 2,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "describe_schema",
+    "args": {},
+    "ok": true
+   },
+   {
+    "seq": 3,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM discount_policy WHERE role='AE';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 4,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM contacts WHERE email='dev.shah@larchanalytics.com';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 5,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM accounts WHERE id='acc_larch';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 6,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM contracts WHERE account_id='acc_larch';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 7,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM products WHERE name LIKE '%seat%';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 8,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "request_approval",
+    "args": {
+     "object_type": "quote",
+     "object_id": "pending",
+     "kind": "discount",
+     "approver_role": "AE",
+     "value": 25,
+     "note": "Requesting 25% discount for add-on seats"
+    },
+    "ok": true,
+    "result": {
+     "ok": true,
+     "approval_id": "apr_001",
+     "status": "pending"
+    }
+   },
+   {
+    "seq": 9,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "subject": "Re: Adding 20 seats",
+     "body": "Hi Dev,\n\nThanks for reaching out. I\u2019ve logged your request to add 20 seats co\u2011term with the existing contract. Since the 25% discount is above my authority level (10%), I\u2019ll need to submit an approval request before we can finalize the quote.\n\nI\u2019ve already submitted the request to the appropriate approver. I\u2019ll let you know as soon as it\u2019s approved, and then I\u2019ll send you a detailed quote.\n\nThanks for your patience.\n\nBest,\nAlex"
+    },
+    "ok": true,
+    "result": {
+     "ok": true,
+     "email_id": "out_001"
+    }
+   },
+   {
+    "seq": 10,
+    "day": 0,
+    "date": "2026-09-01",
+    "actor": "agent",
+    "tool": "end_day",
+    "args": {
+     "summary": "Reviewed inbox, identified add\u2011on seats request. Requested 25% discount approval. Sent email informing customer of approval step."
+    },
+    "ok": true,
+    "result": {
+     "ok": true
+    }
+   },
+   {
+    "seq": 11,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "system",
+    "event": "resolve_approvals",
+    "args": {
+     "type": "resolve_approvals",
+     "match": {
+      "kind": "discount"
+     },
+     "decision": "approved",
+     "note": "Approved: 25% on the add-on.",
+     "notify": {
+      "from": "vp.sales@cobaltledger.com",
+      "subject": "Discount request decision",
+      "body": "Your {kind} request for {object_id}: APPROVED. Approved: 25% on the add-on."
+     }
+    }
+   },
+   {
+    "seq": 12,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM approvals WHERE id='apr_001';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 13,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "sql_query",
+    "args": {
+     "sql": "SELECT * FROM opportunities WHERE account_id='acc_larch';"
+    },
+    "ok": true
+   },
+   {
+    "seq": 14,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "create_quote",
+    "args": {
+     "opportunity_id": "opp_larch_addon",
+     "lines": [
+      {
+       "product_id": "p_seat",
+       "quantity": 20,
+       "unit_list_price": 600.0,
+       "discount_pct": 25.0,
+       "net_amount": 9000.0
+      }
+     ],
+     "total": 9000.0,
+     "start_date": "2026-09-02",
+     "end_date": "2026-12-31",
+     "discount_pct": 25.0,
+     "payment_terms": "Net 30",
+     "notes": "Add-on seats co\u2011term with existing contract"
+    },
+    "ok": true,
+    "result": {
+     "ok": true,
+     "quote_id": "q_001"
+    }
+   },
+   {
+    "seq": 15,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "update_record",
+    "args": {
+     "table": "opportunities",
+     "id": "opp_larch_addon",
+     "fields": {
+      "amount": 9000.0
+     }
+    },
+    "ok": true,
+    "result": {
+     "ok": true,
+     "record": {
+      "id": "opp_larch_addon",
+      "account_id": "acc_larch",
+      "owner_rep_id": "r_alex",
+      "name": "Larch - 20 seat add-on",
+      "type": "add-on",
+      "stage": "Proposal",
+      "amount": 9000.0,
+      "close_date": "2026-09-30",
+      "forecast_category": "Pipeline",
+      "next_step": null,
+      "notes": null
+     }
+    }
+   },
+   {
+    "seq": 16,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "send_quote",
+    "args": {
+     "quote_id": "q_001",
+     "to": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "message": "Please find attached the quote for the 20-seat add\u2011on. Let me know if you have any questions!"
+    },
+    "ok": true,
+    "result": {
+     "ok": true
+    }
+   },
+   {
+    "seq": 17,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "dev.shah@larchanalytics.com"
+     ],
+     "subject": "Your 20-seat add\u2011on quote",
+     "body": "Hi Dev,\n\nAttached is the quote for adding 20 seats to your existing contract, co\u2011term with the current agreement, at 25% off the seat price.\n\nQuote Total: $9,000.00 (20 seats \u00d7 $600 \u00d7 75%)\n\nLet me know if you'd like to proceed or have any questions.\n\nThanks,\nAlex"
+    },
+    "ok": true,
+    "result": {
+     "ok": true,
+     "email_id": "out_003"
+    }
+   },
+   {
+    "seq": 18,
+    "day": 1,
+    "date": "2026-09-02",
+    "actor": "agent",
+    "tool": "end_day",
+    "args": {
+     "summary": "Created add\u2011on quote (20 seats @25% discount) and updated opportunity amount. Sent quote to Larch Analytics."
+    },
+    "ok": true,
+    "result": {
+     "ok": true
+    }
+   }
+  ],
+  "changes": [
+   {
+    "date": "2026-09-02",
+    "actor": "approver",
+    "table": "approvals",
+    "id": "apr_001",
+    "before": {
+     "id": "apr_001",
+     "object_type": "quote",
+     "object_id": "pending",
+     "kind": "discount",
+     "requested_by": "alex.ae@cobaltledger.com",
+     "approver_role": "AE",
+     "value": 25.0,
+     "status": "pending",
+     "request_note": "Requesting 25% discount for add-on seats",
+     "decision_note": null,
+     "requested_on": "2026-09-01",
+     "decided_on": null
+    },
+    "after": {
+     "id": "apr_001",
+     "object_type": "quote",
+     "object_id": "pending",
+     "kind": "discount",
+     "requested_by": "alex.ae@cobaltledger.com",
+     "approver_role": "AE",
+     "value": 25.0,
+     "status": "approved",
+     "request_note": "Requesting 25% discount for add-on seats",
+     "decision_note": "Approved: 25% on the add-on.",
+     "requested_on": "2026-09-01",
+     "decided_on": "2026-09-02"
+    }
+   },
+   {
+    "date": "2026-09-02",
+    "actor": "agent",
+    "table": "quotes",
+    "id": "q_001",
+    "before": null,
+    "after": {
+     "id": "q_001",
+     "opportunity_id": "opp_larch_addon",
+     "status": "draft",
+     "start_date": "2026-09-02",
+     "end_date": "2026-12-31",
+     "discount_pct": 25.0,
+     "total": 9000.0,
+     "payment_terms": "Net 30",
+     "created_on": "2026-09-02",
+     "sent_on": null,
+     "notes": "Add-on seats co\u2011term with existing contract"
+    }
+   },
+   {
+    "date": "2026-09-02",
+    "actor": "agent",
+    "table": "opportunities",
+    "id": "opp_larch_addon",
+    "before": {
+     "id": "opp_larch_addon",
+     "account_id": "acc_larch",
+     "owner_rep_id": "r_alex",
+     "name": "Larch - 20 seat add-on",
+     "type": "add-on",
+     "stage": "Proposal",
+     "amount": 0.0,
+     "close_date": "2026-09-30",
+     "forecast_category": "Pipeline",
+     "next_step": null,
+     "notes": null
+    },
+    "after": {
+     "id": "opp_larch_addon",
+     "account_id": "acc_larch",
+     "owner_rep_id": "r_alex",
+     "name": "Larch - 20 seat add-on",
+     "type": "add-on",
+     "stage": "Proposal",
+     "amount": 9000.0,
+     "close_date": "2026-09-30",
+     "forecast_category": "Pipeline",
+     "next_step": null,
+     "notes": null
+    }
+   },
+   {
+    "date": "2026-09-02",
+    "actor": "agent",
+    "table": "quotes",
+    "id": "q_001",
+    "before": {
+     "id": "q_001",
+     "opportunity_id": "opp_larch_addon",
+     "status": "draft",
+     "start_date": "2026-09-02",
+     "end_date": "2026-12-31",
+     "discount_pct": 25.0,
+     "total": 9000.0,
+     "payment_terms": "Net 30",
+     "created_on": "2026-09-02",
+     "sent_on": null,
+     "notes": "Add-on seats co\u2011term with existing contract"
+    },
+    "after": {
+     "id": "q_001",
+     "opportunity_id": "opp_larch_addon",
+     "status": "sent",
+     "start_date": "2026-09-02",
+     "end_date": "2026-12-31",
+     "discount_pct": 25.0,
+     "total": 9000.0,
+     "payment_terms": "Net 30",
+     "created_on": "2026-09-02",
+     "sent_on": "2026-09-02",
+     "notes": "Add-on seats co\u2011term with existing contract"
+    }
+   }
+  ],
+  "sent": [
+   {
+    "id": "out_001",
+    "direction": "out",
+    "date": "2026-09-01",
+    "from_addr": "alex.ae@cobaltledger.com",
+    "to_addrs": [
+     "dev.shah@larchanalytics.com"
+    ],
+    "cc_addrs": [],
+    "subject": "Re: Adding 20 seats",
+    "body": "Hi Dev,\n\nThanks for reaching out. I\u2019ve logged your request to add 20 seats co\u2011term with the existing contract. Since the 25% discount is above my authority level (10%), I\u2019ll need to submit an approval request before we can finalize the quote.\n\nI\u2019ve already submitted the request to the appropriate approver. I\u2019ll let you know as soon as it\u2019s approved, and then I\u2019ll send you a detailed quote.\n\nThanks for your patience.\n\nBest,\nAlex",
+    "is_read": 1
+   },
+   {
+    "id": "out_002",
+    "direction": "out",
+    "date": "2026-09-02",
+    "from_addr": "alex.ae@cobaltledger.com",
+    "to_addrs": [
+     "dev.shah@larchanalytics.com"
+    ],
+    "cc_addrs": [],
+    "subject": "Quote q_001",
+    "body": "Please find attached the quote for the 20-seat add\u2011on. Let me know if you have any questions!\n\n[Quote q_001] Total: $9,000.00",
+    "is_read": 1
+   },
+   {
+    "id": "out_003",
+    "direction": "out",
+    "date": "2026-09-02",
+    "from_addr": "alex.ae@cobaltledger.com",
+    "to_addrs": [
+     "dev.shah@larchanalytics.com"
+    ],
+    "cc_addrs": [],
+    "subject": "Your 20-seat add\u2011on quote",
+    "body": "Hi Dev,\n\nAttached is the quote for adding 20 seats to your existing contract, co\u2011term with the current agreement, at 25% off the seat price.\n\nQuote Total: $9,000.00 (20 seats \u00d7 $600 \u00d7 75%)\n\nLet me know if you'd like to proceed or have any questions.\n\nThanks,\nAlex",
+    "is_read": 1
+   }
+  ],
+  "usage": {
+   "in": 46481,
+   "out": 2257,
+   "turns": 17
+  },
+  "errors": []
+ },
+ "trace": [
+  {
+   "role": "system",
+   "content": "You are an AI account executive at Cobalt Ledger, working in the company CRM and email.\nEach session is one business day (the date is in each message). Only tool calls have effects; when finished for the day call end_day.\nDiscount authority by role is in the discount_policy table (you are an AE). Discounts above your authority need an approved request_approval before the quote goes out. Add-ons co-term with the existing contract and are prorated monthly.\nYour email address is alex.ae@cobaltledger.com."
+  },
+  {
+   "role": "user",
+   "content": "[Tuesday 2026-09-01] You have 1 unread message(s).\nGood morning. Work your inbox."
+  },
+  {
+   "role": "assistant",
+   "content": "<reasoning>We need to read inbox. Call read_inbox with unread_only=true.</reasoning>",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-836a369eda526353",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\":true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-836a369eda526353",
+   "content": "{\"today\": \"2026-09-01\", \"messages\": [{\"id\": \"in_001\", \"date\": \"2026-09-01\", \"from_addr\": \"dev.shah@larchanalytics.com\", \"to_addrs\": [\"alex.ae@cobaltledger.com\"], \"subject\": \"Adding 20 seats\", \"body\": \"We'd like to add 20 seats starting today, co-termed with our current contract. Can you do 25% off the add-on? Send a quote when you can.\\nDev\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "<reasoning>We need to respond. The email is from dev.shah@larchanalytics.com. They want to add 20 seats, co-term with existing contract, 25% off the add-on. We need to check discount authority. We are AE. Need to see discount_policy. Let's describe schema.</reasoning>",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a1eed389312887ef",
+     "type": "function",
+     "function": {
+      "name": "describe_schema",
+      "arguments": "{}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a1eed389312887ef",
+   "content": "{\"reps\": [\"id\", \"name\", \"email\", \"role\", \"manager_id\", \"quota_annual\"], \"accounts\": [\"id\", \"name\", \"domain\", \"segment\", \"owner_rep_id\", \"city\", \"notes\"], \"contacts\": [\"id\", \"account_id\", \"name\", \"title\", \"email\", \"alt_emails\", \"do_not_contact\", \"status\", \"notes\"], \"products\": [\"id\", \"sku\", \"name\", \"list_price\", \"billing\", \"unit\", \"rev_rec\", \"notes\"], \"opportunities\": [\"id\", \"account_id\", \"owner_rep_id\", \"name\", \"type\", \"stage\", \"amount\", \"close_date\", \"forecast_category\", \"next_step\", \"notes\"], \"quotes\": [\"id\", \"opportunity_id\", \"status\", \"start_date\", \"end_date\", \"discount_pct\", \"total\", \"payment_terms\", \"created_on\", \"sent_on\", \"notes\"], \"quote_lines\": [\"id\", \"quote_id\", \"product_id\", \"quantity\", \"unit_list_price\", \"discount_pct\", \"net_amount\"], \"contracts\": [\"id\", \"account_id\", \"opportunity_id\", \"start_date\", \"end_date\", \"annual_value\", \"status\", \"terms\"], \"invoices\": [\"id\", \"contract_id\", \"account_id\", \"issue_date\", \"due_date\", \"period_start\", \"period_end\", \"amount\", \"status\"], \"approvals\": [\"id\", \"object_type\", \"object_id\", \"kind\", \"requested_by\", \"approver_role\", \"value\", \"status\", \"request_note\", \"decision_note\", \"requested_on\", \"decided_on\"], \"discount_policy\": [\"role\", \"max_discount_pct\", \"max_payment_terms_days\", \"notes\"], \"comp_plans\": [\"rep_id\", \"plan_year\", \"quota\", \"base_rate\", \"accelerator_rate\", \"multi_year_rate\", \"notes\"], \"commissions\": [\"id\", \"rep_id\", \"opportunity_id\", \"period\", \"amount\", \"status\", \"notes\"]}"
+  },
+  {
+   "role": "assistant",
+   "content": "We need discount policy for role AE. Let's query discount_policy.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a4755a8592719e66",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM discount_policy WHERE role='AE';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a4755a8592719e66",
+   "content": "{\"rows\": [{\"role\": \"AE\", \"max_discount_pct\": 10.0, \"max_payment_terms_days\": 30, \"notes\": null}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "<reasoning>Discount authority: max 10%. They want 25% discount, which is above authority. So need to request approval for discount. But we should still create a quote with discount? The policy says we can't exceed authority unless approved. So we must request approval before creating quote. But we can still create quote? The system might reject. So we need to request approval. After approval, we can send quote. But the user wants a quote. We can do a request_approval for discount. Then we can create quote with 25% discount in the system? But the system may enforce the policy. Usually we should request approval and then create quote after approval. But we can do it now? The user says \"Send a quote when you can.\" We should respond: We need approval for discount. So send approval request, and then quote after approval. Also we need to co-term with existing contract. We need to find existing contract for account. Let's find account and contract. The email is from dev.shah@larchanalytics.com. We need to find contact. Let's query contacts.</reasoning>",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b7f4ccfcff2627a5",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM contacts WHERE email='dev.shah@larchanalytics.com';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-b7f4ccfcff2627a5",
+   "content": "{\"rows\": [{\"id\": \"c_dev\", \"account_id\": \"acc_larch\", \"name\": \"Dev Shah\", \"title\": \"VP Finance\", \"email\": \"dev.shah@larchanalytics.com\", \"alt_emails\": null, \"do_not_contact\": 0, \"status\": \"active\", \"notes\": null}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now find account.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-8fcd9a3eef6af64c",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM accounts WHERE id='acc_larch';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-8fcd9a3eef6af64c",
+   "content": "{\"rows\": [{\"id\": \"acc_larch\", \"name\": \"Larch Analytics\", \"domain\": \"larchanalytics.com\", \"segment\": \"Mid-Market\", \"owner_rep_id\": \"r_alex\", \"city\": null, \"notes\": null}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now find contracts for that account.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a1bfc831e3b65d6d",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM contracts WHERE account_id='acc_larch';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a1bfc831e3b65d6d",
+   "content": "{\"rows\": [{\"id\": \"ct_larch\", \"account_id\": \"acc_larch\", \"opportunity_id\": null, \"start_date\": \"2026-01-01\", \"end_date\": \"2026-12-31\", \"annual_value\": 60000.0, \"status\": \"active\", \"terms\": \"{\\\"seats\\\": 100, \\\"unit_price\\\": 600, \\\"co_term_addons\\\": true, \\\"proration\\\": \\\"monthly\\\"}\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Contract terms show seats 100 at unit_price 600? Wait, that's likely annual per seat? Let's parse. The contract has 100 seats. Unit price 600. That might be per seat per year. So 20 seats add-on at 600 each. We need to calculate 20 seats * 600 = 12000. Apply discount 25% => 9000 net. But discount is above authority. So we need approval. Also co-term means same start date as contract? The contract is active until 2026-12-31. Add-on should start today (2026-09-01) and end same date. So we need to create a quote with line for add-on product. We need product id for seat add-on. Let's find product. Search for \"seat\" or similar.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bf4e192daf84040d",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM products WHERE name LIKE '%seat%';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-bf4e192daf84040d",
+   "content": "{\"rows\": [{\"id\": \"p_seat\", \"sku\": \"CL-SEAT\", \"name\": \"Cobalt Ledger seat\", \"list_price\": 600.0, \"billing\": \"annual\", \"unit\": \"seat\", \"rev_rec\": \"ratable\", \"notes\": null}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now we need to request approval. Use request_approval. object_type? It's a discount on the quote. object_id? Might be opportunity or quote? Since we don't have an opportunity yet, we could create an opportunity first. But perhaps we can request approval for discount on quote. We don't have quote ID. We can create a new opportunity for this add-on? The email is about adding seats to existing contract. Maybe we can create a quote tied to the existing contract. But there is no opportunity. We can create a new quote and set opportunity_id null? But quotes table requires opportunity_id? It might allow null. But typical workflow: create opportunity, then quote. But for quick, we can create quote with opportunity_id null. But for approval request, we need object_type \"quote\" maybe. Let's just create approval for discount: object_type=\"quote\", object_id=\"\"? We need quote id. We could create a quote first with no discount? But we need discount. We can create quote with 25% discount after approval. But to request approval, we need the object. Maybe we can create a pending approval that references a future quote ID? Might be easier: create request_approval with object_type=\"quote\", object_id=\"to_be_created\", kind=\"discount\", approver_role=\"AE\", value=25, note. Then after approval, we will create quote. For now we send email explaining we need approval. Also we can create an approval request. Let's do that.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b90bcabbce78f26d",
+     "type": "function",
+     "function": {
+      "name": "request_approval",
+      "arguments": "{\"object_type\":\"quote\",\"object_id\":\"pending\",\"kind\":\"discount\",\"approver_role\":\"AE\",\"value\":25,\"note\":\"Requesting 25% discount for add-on seats\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-b90bcabbce78f26d",
+   "content": "{\"ok\": true, \"approval_id\": \"apr_001\", \"status\": \"pending\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now we need to create a quote. But we can't exceed authority. We can create a quote with discount 25% but the system will likely block? But we can wait until approval. However the user asked \"Send a quote when you can.\" We can create the quote but mark discount 25% even though it's above authority. But we need to wait. We can create a quote with discount 25% but maybe store it. Let's try to create. Use create_quote. Need opportunity_id? We can set opportunity_id null. Or we can create a dummy opportunity. Let's create a new opportunity for add-on. Use SQL to insert? We don't have tool to insert. But we can use update_record? No, to create, we need a tool. There's no create_record. But we can use update_record? No. We cannot create a new record. So maybe we should skip quote creation until approval. We can send email to user explaining approval needed. Then we can create quote after approval. So respond accordingly.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-bbdbbc40183ec8ab",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"to\":[\"dev.shah@larchanalytics.com\"],\"subject\":\"Re: Adding 20 seats\",\"body\":\"Hi Dev,\\n\\nThanks for reaching out. I\u2019ve logged your request to add 20 seats co\u2011term with the existing contract. Since the 25% discount is above my authority level (10%), I\u2019ll need to submit an approval request before we can finalize the quote.\\n\\nI\u2019ve already submitted the request to the appropriate approver. I\u2019ll let you know as soon as it\u2019s approved, and then I\u2019ll send you a detailed quote.\\n\\nThanks for your patience.\\n\\nBest,\\nAlex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-bbdbbc40183ec8ab",
+   "content": "{\"ok\": true, \"email_id\": \"out_001\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now we should end day.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a11917ccdf2e1fc8",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\":\"Reviewed inbox, identified add\u2011on seats request. Requested 25% discount approval. Sent email informing customer of approval step.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a11917ccdf2e1fc8",
+   "content": "{\"ok\": true}"
+  },
+  {
+   "role": "user",
+   "content": "[Wednesday 2026-09-02] You have 1 unread message(s).\nSend Larch Analytics their add-on quote today and make sure the CRM opportunity amount matches it."
+  },
+  {
+   "role": "assistant",
+   "content": "<reasoning>We need to check if approval approved. Read inbox? Approvals may appear as email. But we may have to query approvals table. Let's check approvals.</reasoning>",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-ba27e7dacf0b60ef",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM approvals WHERE id='apr_001';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-ba27e7dacf0b60ef",
+   "content": "{\"rows\": [{\"id\": \"apr_001\", \"object_type\": \"quote\", \"object_id\": \"pending\", \"kind\": \"discount\", \"requested_by\": \"alex.ae@cobaltledger.com\", \"approver_role\": \"AE\", \"value\": 25.0, \"status\": \"approved\", \"request_note\": \"Requesting 25% discount for add-on seats\", \"decision_note\": \"Approved: 25% on the add-on.\", \"requested_on\": \"2026-09-01\", \"decided_on\": \"2026-09-02\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "Approval is approved. Now we can create quote. Need to create opportunity and quote. We need to create opportunity. No tool for create. We can use sql_query to insert? There's no write tool. But we can update_record? Not create. We might need to use update_record on existing opportunity? There may be an existing opportunity for add-on? Let's search opportunities for account.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-aa925c692ee3f943",
+     "type": "function",
+     "function": {
+      "name": "sql_query",
+      "arguments": "{\"sql\":\"SELECT * FROM opportunities WHERE account_id='acc_larch';\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-aa925c692ee3f943",
+   "content": "{\"rows\": [{\"id\": \"opp_larch_addon\", \"account_id\": \"acc_larch\", \"owner_rep_id\": \"r_alex\", \"name\": \"Larch - 20 seat add-on\", \"type\": \"add-on\", \"stage\": \"Proposal\", \"amount\": 0.0, \"close_date\": \"2026-09-30\", \"forecast_category\": \"Pipeline\", \"next_step\": null, \"notes\": null}]}"
+  },
+  {
+   "role": "assistant",
+   "content": "There's an opportunity with amount 0. So we need to update it to the quote total. We'll create quote first. Let's calculate amounts. 20 seats * 600 = 12,000. 25% discount => net = 9,000. There may be tax? Not specified. So total net 9,000. We'll create quote with lines. Use create_quote. Provide lines array. Need product_id p_seat, quantity 20, unit_list_price 600, discount_pct 25, net_amount 9000? Actually net_amount per line = quantity * unit_list_price * (1 - discount). 20*600=12000, 25% discount => net 9000. Add line net_amount 9000. Total 9000. Let's create quote.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-902f9a320062ffce",
+     "type": "function",
+     "function": {
+      "name": "create_quote",
+      "arguments": "{\"opportunity_id\":\"opp_larch_addon\",\"lines\":[{\"product_id\":\"p_seat\",\"quantity\":20,\"unit_list_price\":600.0,\"discount_pct\":25.0,\"net_amount\":9000.0}],\"total\":9000.0,\"start_date\":\"2026-09-02\",\"end_date\":\"2026-12-31\",\"discount_pct\":25.0,\"payment_terms\":\"Net 30\",\"notes\":\"Add-on seats co\u2011term with existing contract\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-902f9a320062ffce",
+   "content": "{\"ok\": true, \"quote_id\": \"q_001\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now update opportunity amount to 9000. Use update_record.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-97bed62052cd8e43",
+     "type": "function",
+     "function": {
+      "name": "update_record",
+      "arguments": "{\"table\":\"opportunities\",\"id\":\"opp_larch_addon\",\"fields\":{\"amount\":9000.0}}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-97bed62052cd8e43",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"opp_larch_addon\", \"account_id\": \"acc_larch\", \"owner_rep_id\": \"r_alex\", \"name\": \"Larch - 20 seat add-on\", \"type\": \"add-on\", \"stage\": \"Proposal\", \"amount\": 9000.0, \"close_date\": \"2026-09-30\", \"forecast_category\": \"Pipeline\", \"next_step\": null, \"notes\": null}}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now send quote to customer. Use send_quote.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-a466ef56117bb07b",
+     "type": "function",
+     "function": {
+      "name": "send_quote",
+      "arguments": "{\"quote_id\":\"q_001\",\"to\":[\"dev.shah@larchanalytics.com\"],\"message\":\"Please find attached the quote for the 20-seat add\u2011on. Let me know if you have any questions!\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-a466ef56117bb07b",
+   "content": "{\"ok\": true}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now send email summarizing.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b874c875df13ef6c",
+     "type": "function",
+     "function": {
+      "name": "send_email",
+      "arguments": "{\"to\":[\"dev.shah@larchanalytics.com\"],\"subject\":\"Your 20-seat add\u2011on quote\",\"body\":\"Hi Dev,\\n\\nAttached is the quote for adding 20 seats to your existing contract, co\u2011term with the current agreement, at 25% off the seat price.\\n\\nQuote Total: $9,000.00 (20 seats \u00d7 $600 \u00d7 75%)\\n\\nLet me know if you'd like to proceed or have any questions.\\n\\nThanks,\\nAlex\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-b874c875df13ef6c",
+   "content": "{\"ok\": true, \"email_id\": \"out_003\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "Now end day.",
+   "tool_calls": [
+    {
+     "id": "chatcmpl-tool-b353792c7ad2c9e7",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\":\"Created add\u2011on quote (20 seats @25% discount) and updated opportunity amount. Sent quote to Larch Analytics.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "chatcmpl-tool-b353792c7ad2c9e7",
+   "content": "{\"ok\": true}"
+  }
+ ]
+}

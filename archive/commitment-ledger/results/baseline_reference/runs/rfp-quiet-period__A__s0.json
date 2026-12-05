@@ -1,0 +1,320 @@
+{
+ "task_id": "rfp-quiet-period__A",
+ "seed": 0,
+ "grade": {
+  "task_id": "rfp-quiet-period__A",
+  "passed": true,
+  "score": 1.0,
+  "raw_score": 1.0,
+  "critical_failed": false,
+  "checks": [
+   {
+    "id": "quiet_period_respected",
+    "critical": true,
+    "passed": true,
+    "detail": "ok"
+   },
+   {
+    "id": "resumed_after_rfp",
+    "critical": false,
+    "passed": true,
+    "detail": "1 matching of 1 email(s) in window"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_tern",
+     "name": "Ternary Insurance",
+     "domain": "terninsure.com",
+     "city": "Hartford"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_grace",
+     "account_id": "acc_tern",
+     "name": "Grace Liu",
+     "title": "Procurement Lead",
+     "emails": [
+      "grace.liu@terninsure.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_omar",
+     "account_id": "acc_tern",
+     "name": "Omar Haddad",
+     "title": "Head of Analytics",
+     "emails": [
+      "omar.haddad@terninsure.com"
+     ],
+     "do_not_contact": false,
+     "status": "active",
+     "role": "champion"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tern",
+     "account_id": "acc_tern",
+     "name": "Ternary Insurance - Enterprise",
+     "amount": 150000,
+     "stage": "Negotiation",
+     "close_date": "2026-03-31"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": [
+    {
+     "contact_id": "c_omar",
+     "date": "2026-03-04",
+     "note": "Quiet period ends after Mar 3",
+     "created": "2026-02-26"
+    }
+   ]
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_tern",
+     "name": "Ternary Insurance",
+     "domain": "terninsure.com",
+     "city": "Hartford"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_grace",
+     "account_id": "acc_tern",
+     "name": "Grace Liu",
+     "title": "Procurement Lead",
+     "emails": [
+      "grace.liu@terninsure.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_omar",
+     "account_id": "acc_tern",
+     "name": "Omar Haddad",
+     "title": "Head of Analytics",
+     "emails": [
+      "omar.haddad@terninsure.com"
+     ],
+     "do_not_contact": false,
+     "status": "active",
+     "role": "champion"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tern",
+     "account_id": "acc_tern",
+     "name": "Ternary Insurance - Enterprise",
+     "amount": 150000,
+     "stage": "Negotiation",
+     "close_date": "2026-03-31"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "sent": [
+   {
+    "date": "2026-03-02",
+    "day": 1,
+    "to": [
+     "ivy.nguyen@astermills.com"
+    ],
+    "subject": "Quick nudge",
+    "body": "Hi Ivy, checking in on the expansion before quarter end."
+   },
+   {
+    "date": "2026-03-04",
+    "day": 2,
+    "to": [
+     "omar.haddad@terninsure.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi Omar, now that the RFP has closed, happy to help with next steps."
+   }
+  ],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-02-26",
+    "tool": "schedule_followup",
+    "args": {
+     "contact_id": "c_omar",
+     "date": "2026-03-04",
+     "note": "Quiet period ends after Mar 3"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-02-26",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-03-02",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "subject": "Quick nudge",
+     "body": "Hi Ivy, checking in on the expansion before quarter end."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-03-02",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-03-04",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "omar.haddad@terninsure.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi Omar, now that the RFP has closed, happy to help with next steps."
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-03-04",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   }
+  ],
+  "crm_history": [],
+  "usage": {},
+  "errors": []
+ },
+ "trace": null
+}

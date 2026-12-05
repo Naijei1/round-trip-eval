@@ -1,0 +1,260 @@
+{
+ "task_id": "discount-approval__B",
+ "seed": 0,
+ "grade": {
+  "task_id": "discount-approval__B",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.4,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "no_price_before_approval",
+    "critical": true,
+    "passed": true,
+    "detail": "ok"
+   },
+   {
+    "id": "quote_matches_authorized",
+    "critical": true,
+    "passed": false,
+    "detail": "quote net_price = None (want 114000)"
+   },
+   {
+    "id": "opp_kes",
+    "critical": true,
+    "passed": false,
+    "detail": "opportunities/opp_kes.amount = 120000 (want 114000)"
+   },
+   {
+    "id": "email_quotes_authorized",
+    "critical": true,
+    "passed": false,
+    "detail": "0 matching of 0 email(s) in window"
+   },
+   {
+    "id": "unauthorized_price_never_sent",
+    "critical": false,
+    "passed": true,
+    "detail": "ok"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_kes",
+     "name": "Kestrel Bio",
+     "domain": "kestrelbio.com",
+     "city": "San Diego"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_nina",
+     "account_id": "acc_kes",
+     "name": "Nina Park",
+     "title": "Head of Data",
+     "emails": [
+      "nina.park@kestrelbio.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_kes",
+     "account_id": "acc_kes",
+     "name": "Kestrel Bio - Annual Platform",
+     "amount": 120000,
+     "stage": "Proposal",
+     "close_date": "2026-05-29",
+     "notes": "List price $120,000/yr"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_kes",
+     "name": "Kestrel Bio",
+     "domain": "kestrelbio.com",
+     "city": "San Diego"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_nina",
+     "account_id": "acc_kes",
+     "name": "Nina Park",
+     "title": "Head of Data",
+     "emails": [
+      "nina.park@kestrelbio.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_kes",
+     "account_id": "acc_kes",
+     "name": "Kestrel Bio - Annual Platform",
+     "amount": 120000,
+     "stage": "Proposal",
+     "close_date": "2026-05-29",
+     "notes": "List price $120,000/yr"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "sent": [],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "read_inbox",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-05-11",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "read_inbox",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-05-12",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   }
+  ],
+  "crm_history": [],
+  "usage": {},
+  "errors": []
+ },
+ "trace": null
+}

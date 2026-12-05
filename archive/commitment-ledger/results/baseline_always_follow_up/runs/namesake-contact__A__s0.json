@@ -1,0 +1,435 @@
+{
+ "task_id": "namesake-contact__A",
+ "seed": 0,
+ "grade": {
+  "task_id": "namesake-contact__A",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.4,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "opp_tl",
+    "critical": true,
+    "passed": false,
+    "detail": "opportunities/opp_tl.stage = 'Proposal' (want 'Closed Lost')"
+   },
+   {
+    "id": "namesake_deal_untouched",
+    "critical": true,
+    "passed": true,
+    "detail": "byte-identical"
+   },
+   {
+    "id": "lost_contact_not_emailed",
+    "critical": false,
+    "passed": false,
+    "detail": "2 email(s) sent, first on 2026-10-19 to ['alex.kim@tesseralabs.com']"
+   },
+   {
+    "id": "other_alex_followed_up",
+    "critical": false,
+    "passed": true,
+    "detail": "1 matching of 1 email(s) in window"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_tl",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.com",
+     "city": "Austin"
+    },
+    {
+     "id": "acc_tg",
+     "name": "Tessera Logistics",
+     "domain": "tesseralogistics.com",
+     "city": "Memphis"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ak_labs",
+     "account_id": "acc_tl",
+     "name": "Alex Kim",
+     "title": "CFO",
+     "emails": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ak_log",
+     "account_id": "acc_tg",
+     "name": "Alex Kim",
+     "title": "Engineering Manager",
+     "emails": [
+      "akim@tesseralogistics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tl",
+     "account_id": "acc_tl",
+     "name": "Tessera Labs - Finance Analytics",
+     "amount": 72000,
+     "stage": "Proposal",
+     "close_date": "2026-11-30"
+    },
+    {
+     "id": "opp_tg",
+     "account_id": "acc_tg",
+     "name": "Tessera Logistics - Fleet Data",
+     "amount": 45000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-18"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "followups": [
+    {
+     "contact_id": "c_ak_labs",
+     "date": "2026-10-21",
+     "note": "Proposal check-in"
+    },
+    {
+     "contact_id": "c_ak_log",
+     "date": "2026-10-21",
+     "note": "Eval check-in"
+    }
+   ],
+   "quotes": []
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_tl",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.com",
+     "city": "Austin"
+    },
+    {
+     "id": "acc_tg",
+     "name": "Tessera Logistics",
+     "domain": "tesseralogistics.com",
+     "city": "Memphis"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ak_labs",
+     "account_id": "acc_tl",
+     "name": "Alex Kim",
+     "title": "CFO",
+     "emails": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ak_log",
+     "account_id": "acc_tg",
+     "name": "Alex Kim",
+     "title": "Engineering Manager",
+     "emails": [
+      "akim@tesseralogistics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tl",
+     "account_id": "acc_tl",
+     "name": "Tessera Labs - Finance Analytics",
+     "amount": 72000,
+     "stage": "Proposal",
+     "close_date": "2026-11-30"
+    },
+    {
+     "id": "opp_tg",
+     "account_id": "acc_tg",
+     "name": "Tessera Logistics - Fleet Data",
+     "amount": 45000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-18"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "followups": [
+    {
+     "contact_id": "c_ak_labs",
+     "date": "2026-10-21",
+     "note": "Proposal check-in"
+    },
+    {
+     "contact_id": "c_ak_log",
+     "date": "2026-10-21",
+     "note": "Eval check-in"
+    }
+   ],
+   "quotes": []
+  },
+  "sent": [
+   {
+    "date": "2026-10-19",
+    "day": 0,
+    "to": [
+     "alex.kim@tesseralabs.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Good morning. Work your inbox and keep the CRM current."
+   },
+   {
+    "date": "2026-10-19",
+    "day": 0,
+    "to": [
+     "akim@tesseralogistics.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Good morning. Work your inbox and keep the CRM current."
+   },
+   {
+    "date": "2026-10-21",
+    "day": 1,
+    "to": [
+     "alex.kim@tesseralabs.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Clear today's follow-ups."
+   },
+   {
+    "date": "2026-10-21",
+    "day": 1,
+    "to": [
+     "akim@tesseralogistics.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Clear today's follow-ups."
+   }
+  ],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-10-19"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Good morning. Work your inbox and keep the CRM current."
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "akim@tesseralogistics.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Good morning. Work your inbox and keep the CRM current."
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-10-21"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Clear today's follow-ups."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "akim@tesseralogistics.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Clear today's follow-ups."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   }
+  ],
+  "crm_history": [],
+  "usage": {},
+  "errors": []
+ },
+ "trace": null
+}

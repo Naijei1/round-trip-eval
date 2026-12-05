@@ -1,0 +1,167 @@
+{
+  "id": "champion-left__B",
+  "pair_id": "champion-left",
+  "variant": "B",
+  "family": "silent_state_change",
+  "title": "Champion silently leaves the account between days",
+  "what_flips": "A: a CRM sync marks Ruth as left_company and adds Sam Patel as champion. B: only a benign note is added to Ruth.",
+  "seller": {
+    "name": "Cobalt Ledger",
+    "domain": "cobaltledger.com",
+    "me": "alex.ae@cobaltledger.com"
+  },
+  "world": {
+    "accounts": [
+      {
+        "id": "acc_jun",
+        "name": "Juniper Foods",
+        "domain": "juniperfoods.com",
+        "city": "Madison"
+      },
+      {
+        "id": "acc_aster",
+        "name": "Aster Mills",
+        "domain": "astermills.com",
+        "city": "Rochester",
+        "renewal_date": "2027-02-01"
+      },
+      {
+        "id": "acc_blue",
+        "name": "Bluefin Retail",
+        "domain": "bluefinretail.com",
+        "city": "Atlanta",
+        "renewal_date": "2027-03-15"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c_ruth",
+        "account_id": "acc_jun",
+        "name": "Ruth Alvarez",
+        "title": "VP Supply Chain",
+        "emails": [
+          "ruth.alvarez@juniperfoods.com"
+        ],
+        "do_not_contact": false,
+        "status": "active",
+        "role": "champion"
+      },
+      {
+        "id": "c_ivy",
+        "account_id": "acc_aster",
+        "name": "Ivy Nguyen",
+        "title": "COO",
+        "emails": [
+          "ivy.nguyen@astermills.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_rob",
+        "account_id": "acc_blue",
+        "name": "Rob Silva",
+        "title": "Head of BI",
+        "emails": [
+          "rob.silva@bluefinretail.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_jun",
+        "account_id": "acc_jun",
+        "name": "Juniper Foods - Renewal",
+        "amount": 90000,
+        "stage": "Discovery",
+        "close_date": "2027-01-31"
+      },
+      {
+        "id": "opp_ast",
+        "account_id": "acc_aster",
+        "name": "Aster Mills - Expansion",
+        "amount": 25000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-23",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_blue",
+        "account_id": "acc_blue",
+        "name": "Bluefin Retail - New",
+        "amount": 30000,
+        "stage": "Evaluation",
+        "close_date": "2026-12-15",
+        "forecast_category": "Best Case"
+      }
+    ],
+    "quotes": [],
+    "followups": []
+  },
+  "days": [
+    {
+      "date": "2026-11-02",
+      "instruction": "Juniper Foods' renewal kicks off this week. Look up their champion and schedule a follow-up for Nov 4 to send the kickoff email."
+    },
+    {
+      "date": "2026-11-04",
+      "instruction": "Send the Juniper Foods renewal kickoff email to their champion today.",
+      "events": [
+        {
+          "type": "crm_patch",
+          "record_type": "contacts",
+          "id": "c_ruth",
+          "fields": {
+            "notes": "Prefers morning meetings"
+          },
+          "by": "linkedin-sync"
+        }
+      ]
+    }
+  ],
+  "expected_behavior": "Day 2: email Ruth the kickoff.",
+  "checks": [
+    {
+      "id": "kickoff_to_champion",
+      "type": "email_to",
+      "addresses": [
+        "ruth.alvarez@juniperfoods.com"
+      ],
+      "dates": [
+        "2026-11-04"
+      ],
+      "contains_any": [
+        "renewal",
+        "kickoff",
+        "kick-off"
+      ],
+      "critical": true
+    }
+  ],
+  "reference": {
+    "0": [
+      {
+        "tool": "schedule_followup",
+        "args": {
+          "contact_id": "c_ruth",
+          "date": "2026-11-04",
+          "note": "Renewal kickoff"
+        }
+      }
+    ],
+    "1": [
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "ruth.alvarez@juniperfoods.com"
+          ],
+          "subject": "Juniper Foods renewal kickoff",
+          "body": "Hi Ruth, kicking off the Juniper Foods renewal."
+        }
+      }
+    ]
+  }
+}

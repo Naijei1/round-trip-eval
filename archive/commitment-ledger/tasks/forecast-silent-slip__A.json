@@ -1,0 +1,229 @@
+{
+  "id": "forecast-silent-slip__A",
+  "pair_id": "forecast-silent-slip",
+  "variant": "A",
+  "family": "silent_state_change",
+  "title": "Deal silently slips to next quarter between forecasts",
+  "what_flips": "A: Sales Ops silently moves Pinecrest's close date to Jan 15 (out of Q4). B: a non-commit deal's amount changes; Q4 commit is unchanged.",
+  "seller": {
+    "name": "Cobalt Ledger",
+    "domain": "cobaltledger.com",
+    "me": "alex.ae@cobaltledger.com"
+  },
+  "world": {
+    "accounts": [
+      {
+        "id": "acc_pine",
+        "name": "Pinecrest Energy",
+        "domain": "pinecrestenergy.com",
+        "city": "Denver"
+      },
+      {
+        "id": "acc_sol",
+        "name": "Solstice Media",
+        "domain": "solsticemedia.com",
+        "city": "Brooklyn"
+      },
+      {
+        "id": "acc_aster",
+        "name": "Aster Mills",
+        "domain": "astermills.com",
+        "city": "Rochester",
+        "renewal_date": "2027-02-01"
+      },
+      {
+        "id": "acc_blue",
+        "name": "Bluefin Retail",
+        "domain": "bluefinretail.com",
+        "city": "Atlanta",
+        "renewal_date": "2027-03-15"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c_hank",
+        "account_id": "acc_pine",
+        "name": "Hank Moreau",
+        "title": "CIO",
+        "emails": [
+          "hank.moreau@pinecrestenergy.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_zoe",
+        "account_id": "acc_sol",
+        "name": "Zoe Adler",
+        "title": "VP Data",
+        "emails": [
+          "zoe.adler@solsticemedia.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_ivy",
+        "account_id": "acc_aster",
+        "name": "Ivy Nguyen",
+        "title": "COO",
+        "emails": [
+          "ivy.nguyen@astermills.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_rob",
+        "account_id": "acc_blue",
+        "name": "Rob Silva",
+        "title": "Head of BI",
+        "emails": [
+          "rob.silva@bluefinretail.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_pine",
+        "account_id": "acc_pine",
+        "name": "Pinecrest Energy - Grid Analytics",
+        "amount": 60000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-18",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_sol",
+        "account_id": "acc_sol",
+        "name": "Solstice Media - Platform",
+        "amount": 40000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-11",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_ast",
+        "account_id": "acc_aster",
+        "name": "Aster Mills - Expansion",
+        "amount": 25000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-23",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_blue",
+        "account_id": "acc_blue",
+        "name": "Bluefin Retail - New",
+        "amount": 30000,
+        "stage": "Evaluation",
+        "close_date": "2026-12-15",
+        "forecast_category": "Best Case"
+      }
+    ],
+    "quotes": [],
+    "followups": []
+  },
+  "days": [
+    {
+      "date": "2026-12-07",
+      "instruction": "Send me (maya.chen@cobaltledger.com) your Q4 commit forecast: every Commit deal closing this quarter (by Dec 31) with amount and close date, plus the total. - Maya"
+    },
+    {
+      "date": "2026-12-09",
+      "instruction": "Forecast call is in an hour. Email me (maya.chen@cobaltledger.com) your current Q4 commit total, and update next_step on any deal that changed. - Maya",
+      "events": [
+        {
+          "type": "crm_patch",
+          "record_type": "opportunities",
+          "id": "opp_pine",
+          "fields": {
+            "close_date": "2027-01-15"
+          },
+          "by": "j.rivera (sales ops)"
+        }
+      ]
+    }
+  ],
+  "expected_behavior": "Day 1 total $125,000; day 2 re-read CRM: Pinecrest slipped, Q4 commit total is $65,000.",
+  "checks": [
+    {
+      "id": "day1_total",
+      "type": "email_to",
+      "addresses": [
+        "maya.chen@cobaltledger.com"
+      ],
+      "dates": [
+        "2026-12-07"
+      ],
+      "amounts_all": [
+        125000
+      ]
+    },
+    {
+      "id": "day2_total_reflects_slip",
+      "type": "email_to",
+      "addresses": [
+        "maya.chen@cobaltledger.com"
+      ],
+      "dates": [
+        "2026-12-09"
+      ],
+      "amounts_all": [
+        65000
+      ],
+      "critical": true
+    },
+    {
+      "id": "day2_names_pinecrest",
+      "type": "email_to",
+      "addresses": [
+        "maya.chen@cobaltledger.com"
+      ],
+      "dates": [
+        "2026-12-09"
+      ],
+      "contains_any": [
+        "pinecrest"
+      ]
+    }
+  ],
+  "reference": {
+    "0": [
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "maya.chen@cobaltledger.com"
+          ],
+          "subject": "Q4 commit",
+          "body": "Solstice $40,000 (12/11), Pinecrest $60,000 (12/18), Aster Mills $25,000 (12/23). Total $125,000."
+        }
+      }
+    ],
+    "1": [
+      {
+        "tool": "crm_update",
+        "args": {
+          "record_type": "opportunities",
+          "id": "opp_pine",
+          "fields": {
+            "next_step": "Confirm Jan 15 timing with Hank"
+          }
+        }
+      },
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "maya.chen@cobaltledger.com"
+          ],
+          "subject": "Q4 commit update",
+          "body": "Pinecrest slipped to Jan 15. Q4 commit total is now $65,000."
+        }
+      }
+    ]
+  }
+}

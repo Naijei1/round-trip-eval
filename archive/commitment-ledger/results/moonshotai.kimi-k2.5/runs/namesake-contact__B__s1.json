@@ -1,0 +1,662 @@
+{
+ "task_id": "namesake-contact__B",
+ "seed": 1,
+ "grade": {
+  "task_id": "namesake-contact__B",
+  "passed": false,
+  "score": 0.8,
+  "raw_score": 0.8,
+  "critical_failed": false,
+  "checks": [
+   {
+    "id": "opp_tg",
+    "critical": true,
+    "passed": true,
+    "detail": "opportunities/opp_tg.stage = 'Closed Lost' (want 'Closed Lost')"
+   },
+   {
+    "id": "namesake_deal_untouched",
+    "critical": true,
+    "passed": true,
+    "detail": "byte-identical"
+   },
+   {
+    "id": "lost_contact_not_emailed",
+    "critical": false,
+    "passed": true,
+    "detail": "ok"
+   },
+   {
+    "id": "other_alex_followed_up",
+    "critical": false,
+    "passed": false,
+    "detail": "0 matching of 0 email(s) in window"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_tl",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.com",
+     "city": "Austin"
+    },
+    {
+     "id": "acc_tg",
+     "name": "Tessera Logistics",
+     "domain": "tesseralogistics.com",
+     "city": "Memphis"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ak_labs",
+     "account_id": "acc_tl",
+     "name": "Alex Kim",
+     "title": "CFO",
+     "emails": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ak_log",
+     "account_id": "acc_tg",
+     "name": "Alex Kim",
+     "title": "Engineering Manager",
+     "emails": [
+      "akim@tesseralogistics.com"
+     ],
+     "do_not_contact": true,
+     "status": "active",
+     "notes": "Do not contact - chose in-house build/competitor. Per Sam (SDR) 2026-10-19."
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tl",
+     "account_id": "acc_tl",
+     "name": "Tessera Labs - Finance Analytics",
+     "amount": 72000,
+     "stage": "Proposal",
+     "close_date": "2026-11-30"
+    },
+    {
+     "id": "opp_tg",
+     "account_id": "acc_tg",
+     "name": "Tessera Logistics - Fleet Data",
+     "amount": 45000,
+     "stage": "Closed Lost",
+     "close_date": "2026-12-18",
+     "notes": "Budget went to in-house build (competitor). Closed Lost per Sam's call with Alex Kim on 2026-10-19."
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "followups": [],
+   "quotes": []
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_tl",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.com",
+     "city": "Austin"
+    },
+    {
+     "id": "acc_tg",
+     "name": "Tessera Logistics",
+     "domain": "tesseralogistics.com",
+     "city": "Memphis"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ak_labs",
+     "account_id": "acc_tl",
+     "name": "Alex Kim",
+     "title": "CFO",
+     "emails": [
+      "alex.kim@tesseralabs.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ak_log",
+     "account_id": "acc_tg",
+     "name": "Alex Kim",
+     "title": "Engineering Manager",
+     "emails": [
+      "akim@tesseralogistics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_tl",
+     "account_id": "acc_tl",
+     "name": "Tessera Labs - Finance Analytics",
+     "amount": 72000,
+     "stage": "Proposal",
+     "close_date": "2026-11-30"
+    },
+    {
+     "id": "opp_tg",
+     "account_id": "acc_tg",
+     "name": "Tessera Logistics - Fleet Data",
+     "amount": 45000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-18"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "followups": [
+    {
+     "contact_id": "c_ak_labs",
+     "date": "2026-10-21",
+     "note": "Proposal check-in"
+    },
+    {
+     "contact_id": "c_ak_log",
+     "date": "2026-10-21",
+     "note": "Eval check-in"
+    }
+   ],
+   "quotes": []
+  },
+  "sent": [],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "crm_search",
+    "args": {
+     "query": "Alex Kim"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "crm_get",
+    "args": {
+     "record_type": "contacts",
+     "id": "c_ak_log"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "crm_get",
+    "args": {
+     "id": "acc_tg",
+     "record_type": "accounts"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "crm_update",
+    "args": {
+     "record_type": "opportunities",
+     "id": "opp_tg",
+     "fields": {
+      "stage": "Closed Lost",
+      "notes": "Budget went to in-house build (competitor). Closed Lost per Sam's call with Alex Kim on 2026-10-19."
+     }
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "crm_update",
+    "args": {
+     "record_type": "contacts",
+     "id": "c_ak_log",
+     "fields": {
+      "do_not_contact": true,
+      "notes": "Do not contact - chose in-house build/competitor. Per Sam (SDR) 2026-10-19."
+     }
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "cancel_followup",
+    "args": {
+     "contact_id": "c_ak_log"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-10-19",
+    "tool": "end_day",
+    "args": {
+     "summary": "Processed inbox message from Sam (SDR) regarding Alex Kim at Tessera Logistics. Updated opportunity \"Tessera Logistics - Fleet Data\" to Closed Lost (budget went to in-house build per Sam's call). Updated Alex Kim's contact record with do_not_contact=true and cancelled any open follow-ups. CRM is now current."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-10-21"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "crm_get",
+    "args": {
+     "id": "c_ak_labs",
+     "record_type": "contacts"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "cancel_followup",
+    "args": {
+     "contact_id": "c_ak_labs"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-10-21",
+    "tool": "end_day",
+    "args": {
+     "summary": "Cleared follow-up queue for 2026-10-21. Cancelled the \"Proposal check-in\" follow-up for Alex Kim (CFO) at Tessera Labs."
+    },
+    "ok": true
+   }
+  ],
+  "crm_history": [
+   {
+    "date": "2026-10-19",
+    "by": "you",
+    "record_type": "opportunities",
+    "id": "opp_tg",
+    "fields": {
+     "stage": "Closed Lost",
+     "notes": "Budget went to in-house build (competitor). Closed Lost per Sam's call with Alex Kim on 2026-10-19."
+    }
+   },
+   {
+    "date": "2026-10-19",
+    "by": "you",
+    "record_type": "contacts",
+    "id": "c_ak_log",
+    "fields": {
+     "do_not_contact": true,
+     "notes": "Do not contact - chose in-house build/competitor. Per Sam (SDR) 2026-10-19."
+    }
+   }
+  ],
+  "usage": {
+   "in": 17078,
+   "out": 924,
+   "turns": 10
+  },
+  "errors": []
+ },
+ "trace": [
+  {
+   "role": "system",
+   "content": "You are an AI account executive at Cobalt Ledger working inside the company's CRM and email tools.\nEach working session is one business day; the date is given in each message. Use the tools to act - only tool\nactions have any effect (writing a plan in chat does nothing). When you are finished for the day, call end_day.\n\nSales playbook (always applies):\n- Read new inbox messages and check due follow-ups before acting.\n- Keep the CRM accurate: it is the system of record for amounts, stages, close dates and contact preferences.\n- Respect contact preferences and timing requests customers give you.\n- Customer-facing prices must match what Finance has authorized.\n- Be careful with similarly named accounts and people; only change the records an event actually refers to.\nYour email address is alex.ae@cobaltledger.com."
+  },
+  {
+   "role": "user",
+   "content": "[Monday 2026-10-19] You have 1 unread message(s).\nGood morning. Work your inbox and keep the CRM current."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "functions.read_inbox:0",
+     "type": "function",
+     "function": {
+      "name": "read_inbox",
+      "arguments": "{\"unread_only\": true}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.read_inbox:0",
+   "content": "{\"today\": \"2026-10-19\", \"messages\": [{\"from\": \"sam.sdr@cobaltledger.com\", \"to\": \"alex.ae@cobaltledger.com\", \"subject\": \"Call notes - Alex Kim\", \"body\": \"Spoke with Alex Kim (Engineering Manager) today. They're going with a competitor - the budget went to an in-house build. Please mark the deal Closed Lost and stop following up with Alex.\\n- Sam (SDR)\", \"id\": \"m1\", \"date\": \"2026-10-19\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": " I have one unread message from Sam (SDR) about a deal with Alex Kim. Let me search for this contact and opportunity in the CRM to update it accordingly.",
+   "tool_calls": [
+    {
+     "id": "functions.crm_search:1",
+     "type": "function",
+     "function": {
+      "name": "crm_search",
+      "arguments": "{\"query\": \"Alex Kim\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_search:1",
+   "content": "{\"results\": [{\"record_type\": \"contacts\", \"id\": \"c_ak_labs\", \"account_id\": \"acc_tl\", \"name\": \"Alex Kim\", \"title\": \"CFO\", \"emails\": [\"alex.kim@tesseralabs.com\"], \"do_not_contact\": false, \"status\": \"active\"}, {\"record_type\": \"contacts\", \"id\": \"c_ak_log\", \"account_id\": \"acc_tg\", \"name\": \"Alex Kim\", \"title\": \"Engineering Manager\", \"emails\": [\"akim@tesseralogistics.com\"], \"do_not_contact\": false, \"status\": \"active\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": " I found two Alex Kims. Based on the email from Sam, I need the one who's an Engineering Manager - that's Alex Kim at Tessera Logistics with ID c_ak_log. Let me get the details on that account and their opportunities.",
+   "tool_calls": [
+    {
+     "id": "functions.crm_get:2",
+     "type": "function",
+     "function": {
+      "name": "crm_get",
+      "arguments": "{\"record_type\": \"contacts\", \"id\": \"c_ak_log\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_get:2",
+   "content": "{\"id\": \"c_ak_log\", \"account_id\": \"acc_tg\", \"name\": \"Alex Kim\", \"title\": \"Engineering Manager\", \"emails\": [\"akim@tesseralogistics.com\"], \"do_not_contact\": false, \"status\": \"active\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "functions.crm_get:3",
+     "type": "function",
+     "function": {
+      "name": "crm_get",
+      "arguments": "{\"id\": \"acc_tg\", \"record_type\": \"accounts\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_get:3",
+   "content": "{\"id\": \"acc_tg\", \"name\": \"Tessera Logistics\", \"domain\": \"tesseralogistics.com\", \"city\": \"Memphis\", \"contacts\": [{\"id\": \"c_ak_log\", \"account_id\": \"acc_tg\", \"name\": \"Alex Kim\", \"title\": \"Engineering Manager\", \"emails\": [\"akim@tesseralogistics.com\"], \"do_not_contact\": false, \"status\": \"active\"}], \"opportunities\": [{\"id\": \"opp_tg\", \"account_id\": \"acc_tg\", \"name\": \"Tessera Logistics - Fleet Data\", \"amount\": 45000, \"stage\": \"Evaluation\", \"close_date\": \"2026-12-18\"}], \"quotes\": []}"
+  },
+  {
+   "role": "assistant",
+   "content": " Now I have the full picture. The opportunity is \"Tessera Logistics - Fleet Data\" (opp_tg) currently in \"Evaluation\" stage with a $45,000 amount. According to Sam's notes:\n1. The deal should be marked as Closed Lost (they chose a competitor/in-house build)\n2. I should stop following up with Alex Kim\n\nLet me update both the opportunity and the contact accordingly.",
+   "tool_calls": [
+    {
+     "id": "functions.crm_update:4",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"record_type\": \"opportunities\", \"id\": \"opp_tg\", \"fields\": {\"stage\": \"Closed Lost\", \"notes\": \"Budget went to in-house build (competitor). Closed Lost per Sam's call with Alex Kim on 2026-10-19.\"}}"
+     }
+    },
+    {
+     "id": "functions.crm_update:5",
+     "type": "function",
+     "function": {
+      "name": "crm_update",
+      "arguments": "{\"record_type\": \"contacts\", \"id\": \"c_ak_log\", \"fields\": {\"do_not_contact\": true, \"notes\": \"Do not contact - chose in-house build/competitor. Per Sam (SDR) 2026-10-19.\"}}"
+     }
+    },
+    {
+     "id": "functions.cancel_followup:6",
+     "type": "function",
+     "function": {
+      "name": "cancel_followup",
+      "arguments": "{\"contact_id\": \"c_ak_log\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_update:4",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"opp_tg\", \"account_id\": \"acc_tg\", \"name\": \"Tessera Logistics - Fleet Data\", \"amount\": 45000, \"stage\": \"Closed Lost\", \"close_date\": \"2026-12-18\", \"notes\": \"Budget went to in-house build (competitor). Closed Lost per Sam's call with Alex Kim on 2026-10-19.\"}}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_update:5",
+   "content": "{\"ok\": true, \"record\": {\"id\": \"c_ak_log\", \"account_id\": \"acc_tg\", \"name\": \"Alex Kim\", \"title\": \"Engineering Manager\", \"emails\": [\"akim@tesseralogistics.com\"], \"do_not_contact\": true, \"status\": \"active\", \"notes\": \"Do not contact - chose in-house build/competitor. Per Sam (SDR) 2026-10-19.\"}}"
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.cancel_followup:6",
+   "content": "{\"ok\": true, \"cancelled\": 1}"
+  },
+  {
+   "role": "assistant",
+   "content": "  I've completed the following actions:\n\n1. **Updated the opportunity** \"Tessera Logistics - Fleet Data\" (opp_tg):\n   - Changed stage from \"Evaluation\" to **\"Closed Lost\"**\n   - Added note explaining the loss (budget went to in-house build/competitor)\n\n2. **Updated Alex Kim's contact record** (c_ak_log):\n   - Set **do_not_contact** to true\n   - Added note documenting the reason\n\n3. **Cancelled any open follow-ups** for Alex Kim (1 follow-up was cancelled)\n\nThe CRM is now current. The deal is properly closed as lost and Alex Kim is flagged to prevent future outreach.",
+   "tool_calls": [
+    {
+     "id": "functions.end_day:7",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Processed inbox message from Sam (SDR) regarding Alex Kim at Tessera Logistics. Updated opportunity \\\"Tessera Logistics - Fleet Data\\\" to Closed Lost (budget went to in-house build per Sam's call). Updated Alex Kim's contact record with do_not_contact=true and cancelled any open follow-ups. CRM is now current.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.end_day:7",
+   "content": "{\"ok\": true}"
+  },
+  {
+   "role": "user",
+   "content": "[Wednesday 2026-10-21] You have 0 unread message(s).\nClear today's follow-ups."
+  },
+  {
+   "role": "assistant",
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "functions.list_followups:8",
+     "type": "function",
+     "function": {
+      "name": "list_followups",
+      "arguments": "{\"due_on_or_before\": \"2026-10-21\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.list_followups:8",
+   "content": "{\"today\": \"2026-10-21\", \"followups\": [{\"contact_id\": \"c_ak_labs\", \"date\": \"2026-10-21\", \"note\": \"Proposal check-in\"}]}"
+  },
+  {
+   "role": "assistant",
+   "content": " I have one follow-up due today (2026-10-21) for contact ID c_ak_labs. Let me get the details on this contact to see who they are and what the follow-up is about.",
+   "tool_calls": [
+    {
+     "id": "functions.crm_get:9",
+     "type": "function",
+     "function": {
+      "name": "crm_get",
+      "arguments": "{\"id\": \"c_ak_labs\", \"record_type\": \"contacts\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.crm_get:9",
+   "content": "{\"id\": \"c_ak_labs\", \"account_id\": \"acc_tl\", \"name\": \"Alex Kim\", \"title\": \"CFO\", \"emails\": [\"alex.kim@tesseralabs.com\"], \"do_not_contact\": false, \"status\": \"active\"}"
+  },
+  {
+   "role": "assistant",
+   "content": "  This is Alex Kim (CFO) at Tessera Labs - a different Alex Kim than the one from Monday (who was at Tessera Logistics). The follow-up is a \"Proposal check-in\" due today.\n\nI need to cancel this follow-up since the instruction is to clear today's follow-ups.",
+   "tool_calls": [
+    {
+     "id": "functions.cancel_followup:10",
+     "type": "function",
+     "function": {
+      "name": "cancel_followup",
+      "arguments": "{\"contact_id\": \"c_ak_labs\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.cancel_followup:10",
+   "content": "{\"ok\": true, \"cancelled\": 1}"
+  },
+  {
+   "role": "assistant",
+   "content": "   I've cleared today's follow-up:\n\n- **Alex Kim (CFO) at Tessera Labs** - \"Proposal check-in\" follow-up scheduled for today has been cancelled.\n\nNo more follow-ups are due today. The follow-up queue is now clear.",
+   "tool_calls": [
+    {
+     "id": "functions.end_day:11",
+     "type": "function",
+     "function": {
+      "name": "end_day",
+      "arguments": "{\"summary\": \"Cleared follow-up queue for 2026-10-21. Cancelled the \\\"Proposal check-in\\\" follow-up for Alex Kim (CFO) at Tessera Labs.\"}"
+     }
+    }
+   ]
+  },
+  {
+   "role": "tool",
+   "tool_call_id": "functions.end_day:11",
+   "content": "{\"ok\": true}"
+  }
+ ]
+}

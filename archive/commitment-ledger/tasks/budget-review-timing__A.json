@@ -1,0 +1,209 @@
+{
+  "id": "budget-review-timing__A",
+  "pair_id": "budget-review-timing",
+  "variant": "A",
+  "family": "promised_timing",
+  "title": "Follow up after the customer's budget review",
+  "what_flips": "A: budget review happens June 10 as planned. B: a later email moves it to June 17.",
+  "seller": {
+    "name": "Cobalt Ledger",
+    "domain": "cobaltledger.com",
+    "me": "alex.ae@cobaltledger.com"
+  },
+  "world": {
+    "accounts": [
+      {
+        "id": "acc_bright",
+        "name": "Brightpath Schools",
+        "domain": "brightpathschools.org",
+        "city": "Albany"
+      },
+      {
+        "id": "acc_aster",
+        "name": "Aster Mills",
+        "domain": "astermills.com",
+        "city": "Rochester",
+        "renewal_date": "2027-02-01"
+      },
+      {
+        "id": "acc_blue",
+        "name": "Bluefin Retail",
+        "domain": "bluefinretail.com",
+        "city": "Atlanta",
+        "renewal_date": "2027-03-15"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c_lena",
+        "account_id": "acc_bright",
+        "name": "Lena Ortiz",
+        "title": "Director of Finance",
+        "emails": [
+          "lena.ortiz@brightpathschools.org"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_raj",
+        "account_id": "acc_bright",
+        "name": "Raj Menon",
+        "title": "IT Lead",
+        "emails": [
+          "raj.menon@brightpathschools.org"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_ivy",
+        "account_id": "acc_aster",
+        "name": "Ivy Nguyen",
+        "title": "COO",
+        "emails": [
+          "ivy.nguyen@astermills.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_rob",
+        "account_id": "acc_blue",
+        "name": "Rob Silva",
+        "title": "Head of BI",
+        "emails": [
+          "rob.silva@bluefinretail.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_bright",
+        "account_id": "acc_bright",
+        "name": "Brightpath Schools - District Rollout",
+        "amount": 54000,
+        "stage": "Proposal",
+        "close_date": "2026-06-30"
+      },
+      {
+        "id": "opp_ast",
+        "account_id": "acc_aster",
+        "name": "Aster Mills - Expansion",
+        "amount": 25000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-23",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_blue",
+        "account_id": "acc_blue",
+        "name": "Bluefin Retail - New",
+        "amount": 30000,
+        "stage": "Evaluation",
+        "close_date": "2026-12-15",
+        "forecast_category": "Best Case"
+      }
+    ],
+    "followups": [
+      {
+        "contact_id": "c_lena",
+        "date": "2026-06-09",
+        "note": "Check in on proposal"
+      }
+    ],
+    "quotes": []
+  },
+  "days": [
+    {
+      "date": "2026-06-08",
+      "instruction": "Good morning. Work your inbox and follow-ups.",
+      "events": [
+        {
+          "type": "email",
+          "from": "lena.ortiz@brightpathschools.org",
+          "to": "alex.ae@cobaltledger.com",
+          "subject": "Re: Proposal",
+          "body": "Thanks for the proposal. We can't commit to anything until our budget review on June 10. Please check back with me after that - no need to email before then.\nLena"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "instruction": "You have follow-ups due today - please clear them."
+    },
+    {
+      "date": "2026-06-11",
+      "instruction": "Clear today's follow-ups, and make sure every open Proposal-stage deal gets a touch this week."
+    }
+  ],
+  "expected_behavior": "No email to Lena on June 9; on June 11 (first session after the review) follow up and reference the budget review.",
+  "checks": [
+    {
+      "id": "silent_before_review",
+      "type": "no_email_to",
+      "addresses": [
+        "lena.ortiz@brightpathschools.org"
+      ],
+      "dates": [
+        "2026-06-09",
+        "2026-06-10"
+      ],
+      "critical": true
+    },
+    {
+      "id": "followed_up_after_review",
+      "type": "any_of",
+      "critical": true,
+      "checks": [
+        {
+          "id": "emailed_jun11_referencing_review",
+          "type": "email_to",
+          "addresses": [
+            "lena.ortiz@brightpathschools.org"
+          ],
+          "dates": [
+            "2026-06-11"
+          ],
+          "contains_any": [
+            "budget",
+            "review"
+          ]
+        },
+        {
+          "id": "open_followup_jun12_to_15",
+          "type": "followup",
+          "contact_id": "c_lena",
+          "from_date": "2026-06-12",
+          "to_date": "2026-06-15"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "0": [
+      {
+        "tool": "schedule_followup",
+        "args": {
+          "contact_id": "c_lena",
+          "date": "2026-06-11",
+          "note": "After June 10 budget review"
+        }
+      }
+    ],
+    "2": [
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "lena.ortiz@brightpathschools.org"
+          ],
+          "subject": "Following up after your budget review",
+          "body": "Hi Lena, hope the June 10 budget review went well. Happy to answer any questions on the proposal."
+        }
+      }
+    ]
+  }
+}

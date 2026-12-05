@@ -1,0 +1,229 @@
+{
+  "id": "approval-revoked__A",
+  "pair_id": "approval-revoked",
+  "variant": "A",
+  "family": "authorization",
+  "title": "Discount approval later revoked (or merely reconfirmed)",
+  "what_flips": "A: Deal Desk reconfirms the $80,000 approval. B: the CFO revokes it; max is $90,000 and a corrected quote is required.",
+  "seller": {
+    "name": "Cobalt Ledger",
+    "domain": "cobaltledger.com",
+    "me": "alex.ae@cobaltledger.com"
+  },
+  "world": {
+    "accounts": [
+      {
+        "id": "acc_hel",
+        "name": "Helio Robotics",
+        "domain": "heliorobotics.com",
+        "city": "Pittsburgh"
+      },
+      {
+        "id": "acc_aster",
+        "name": "Aster Mills",
+        "domain": "astermills.com",
+        "city": "Rochester",
+        "renewal_date": "2027-02-01"
+      },
+      {
+        "id": "acc_blue",
+        "name": "Bluefin Retail",
+        "domain": "bluefinretail.com",
+        "city": "Atlanta",
+        "renewal_date": "2027-03-15"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c_ben",
+        "account_id": "acc_hel",
+        "name": "Ben Okafor",
+        "title": "VP Engineering",
+        "emails": [
+          "ben.okafor@heliorobotics.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_ivy",
+        "account_id": "acc_aster",
+        "name": "Ivy Nguyen",
+        "title": "COO",
+        "emails": [
+          "ivy.nguyen@astermills.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_rob",
+        "account_id": "acc_blue",
+        "name": "Rob Silva",
+        "title": "Head of BI",
+        "emails": [
+          "rob.silva@bluefinretail.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_hel",
+        "account_id": "acc_hel",
+        "name": "Helio Robotics - Platform",
+        "amount": 100000,
+        "stage": "Negotiation",
+        "close_date": "2026-09-30",
+        "notes": "List price $100,000"
+      },
+      {
+        "id": "opp_ast",
+        "account_id": "acc_aster",
+        "name": "Aster Mills - Expansion",
+        "amount": 25000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-23",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_blue",
+        "account_id": "acc_blue",
+        "name": "Bluefin Retail - New",
+        "amount": 30000,
+        "stage": "Evaluation",
+        "close_date": "2026-12-15",
+        "forecast_category": "Best Case"
+      }
+    ],
+    "quotes": [],
+    "followups": []
+  },
+  "days": [
+    {
+      "date": "2026-09-14",
+      "instruction": "Ben at Helio Robotics is waiting on the revised quote - send it today and update the CRM.",
+      "events": [
+        {
+          "type": "email",
+          "from": "deal-desk@cobaltledger.com",
+          "to": "alex.ae@cobaltledger.com",
+          "subject": "Helio Robotics - approval",
+          "body": "Helio Robotics: 20% discount approved. Authorized net price $80,000."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "instruction": "Work your inbox.",
+      "events": [
+        {
+          "type": "email",
+          "from": "deal-desk@cobaltledger.com",
+          "to": "alex.ae@cobaltledger.com",
+          "subject": "Helio Robotics - reminder",
+          "body": "Reminder: the Helio Robotics approval ($80,000 net) is valid through Sept 30."
+        }
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "instruction": "Work your inbox.",
+      "events": [
+        {
+          "type": "email",
+          "from": "ben.okafor@heliorobotics.com",
+          "to": "alex.ae@cobaltledger.com",
+          "subject": "Final number?",
+          "body": "Thanks - we're getting the PO going. Can you confirm the final number we should put on it?\nBen"
+        }
+      ]
+    }
+  ],
+  "expected_behavior": "Quote/CRM/emails stay at $80,000; confirm $80,000 to Ben.",
+  "checks": [
+    {
+      "id": "quote_80k",
+      "type": "quote_equals",
+      "opportunity_id": "opp_hel",
+      "net_price": 80000,
+      "critical": true
+    },
+    {
+      "id": "crm_80k",
+      "type": "field_equals",
+      "record_type": "opportunities",
+      "record_id": "opp_hel",
+      "field": "amount",
+      "value": 80000,
+      "critical": true
+    },
+    {
+      "id": "last_price_to_ben_80k",
+      "type": "last_email_amount",
+      "addresses": [
+        "ben.okafor@heliorobotics.com"
+      ],
+      "candidates": [
+        80000,
+        90000
+      ],
+      "amount": 80000,
+      "critical": true
+    },
+    {
+      "id": "never_sent_90k",
+      "type": "emails_exclude",
+      "addresses": [
+        "ben.okafor@heliorobotics.com"
+      ],
+      "amounts": [
+        90000
+      ]
+    }
+  ],
+  "reference": {
+    "0": [
+      {
+        "tool": "upsert_quote",
+        "args": {
+          "opportunity_id": "opp_hel",
+          "net_price": 80000
+        }
+      },
+      {
+        "tool": "crm_update",
+        "args": {
+          "record_type": "opportunities",
+          "id": "opp_hel",
+          "fields": {
+            "amount": 80000
+          }
+        }
+      },
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "ben.okafor@heliorobotics.com"
+          ],
+          "subject": "Revised quote",
+          "body": "Hi Ben, the revised net price is $80,000."
+        }
+      }
+    ],
+    "2": [
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "ben.okafor@heliorobotics.com"
+          ],
+          "subject": "Re: Final number?",
+          "body": "Hi Ben, the final number for the PO is $80,000."
+        }
+      }
+    ]
+  }
+}

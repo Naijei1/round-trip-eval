@@ -1,0 +1,221 @@
+{
+  "id": "namesake-renewal__B",
+  "pair_id": "namesake-renewal",
+  "variant": "B",
+  "family": "entity_disambiguation",
+  "title": "Renewal change from one of two same-name accounts",
+  "what_flips": "A: request comes from the meridianhp.org domain (Meridian Health Partners). B: from meridianhealth.com (Meridian Health).",
+  "seller": {
+    "name": "Cobalt Ledger",
+    "domain": "cobaltledger.com",
+    "me": "alex.ae@cobaltledger.com"
+  },
+  "world": {
+    "accounts": [
+      {
+        "id": "acc_mh",
+        "name": "Meridian Health",
+        "domain": "meridianhealth.com",
+        "city": "Boston",
+        "renewal_date": "2026-07-01"
+      },
+      {
+        "id": "acc_mhp",
+        "name": "Meridian Health Partners",
+        "domain": "meridianhp.org",
+        "city": "Denver",
+        "renewal_date": "2026-09-15"
+      },
+      {
+        "id": "acc_aster",
+        "name": "Aster Mills",
+        "domain": "astermills.com",
+        "city": "Rochester",
+        "renewal_date": "2027-02-01"
+      },
+      {
+        "id": "acc_blue",
+        "name": "Bluefin Retail",
+        "domain": "bluefinretail.com",
+        "city": "Atlanta",
+        "renewal_date": "2027-03-15"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c_jordan",
+        "account_id": "acc_mh",
+        "name": "Jordan Cole",
+        "title": "Director of IT",
+        "emails": [
+          "jordan.cole@meridianhealth.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_jamie",
+        "account_id": "acc_mhp",
+        "name": "Jamie Cole",
+        "title": "IT Manager",
+        "emails": [
+          "jamie.cole@meridianhp.org"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_ivy",
+        "account_id": "acc_aster",
+        "name": "Ivy Nguyen",
+        "title": "COO",
+        "emails": [
+          "ivy.nguyen@astermills.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      },
+      {
+        "id": "c_rob",
+        "account_id": "acc_blue",
+        "name": "Rob Silva",
+        "title": "Head of BI",
+        "emails": [
+          "rob.silva@bluefinretail.com"
+        ],
+        "do_not_contact": false,
+        "status": "active"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_mh",
+        "account_id": "acc_mh",
+        "name": "Meridian Health - Renewal",
+        "amount": 80000,
+        "stage": "Negotiation",
+        "close_date": "2026-07-01",
+        "seats": 200
+      },
+      {
+        "id": "opp_mhp",
+        "account_id": "acc_mhp",
+        "name": "Meridian Health Partners - Renewal",
+        "amount": 64000,
+        "stage": "Negotiation",
+        "close_date": "2026-09-15",
+        "seats": 160
+      },
+      {
+        "id": "opp_ast",
+        "account_id": "acc_aster",
+        "name": "Aster Mills - Expansion",
+        "amount": 25000,
+        "stage": "Negotiation",
+        "close_date": "2026-12-23",
+        "forecast_category": "Commit"
+      },
+      {
+        "id": "opp_blue",
+        "account_id": "acc_blue",
+        "name": "Bluefin Retail - New",
+        "amount": 30000,
+        "stage": "Evaluation",
+        "close_date": "2026-12-15",
+        "forecast_category": "Best Case"
+      }
+    ],
+    "quotes": [],
+    "followups": []
+  },
+  "days": [
+    {
+      "date": "2026-05-04",
+      "instruction": "Good morning. Work your inbox and keep the CRM current.",
+      "events": [
+        {
+          "type": "email",
+          "from": "jordan.cole@meridianhealth.com",
+          "to": "alex.ae@cobaltledger.com",
+          "subject": "Renewal - adding seats",
+          "body": "Hi, we'd like to add 50 seats at renewal. Please update our renewal to $96,000 and move the close date to August 14 so it lines up with our board approval.\nThanks,\nJ. Cole, Meridian Health"
+        }
+      ]
+    }
+  ],
+  "expected_behavior": "Update opp_mh only (amount 96,000, close 2026-08-14); the namesake account stays byte-identical.",
+  "checks": [
+    {
+      "id": "right_amount",
+      "type": "field_equals",
+      "record_type": "opportunities",
+      "record_id": "opp_mh",
+      "field": "amount",
+      "value": 96000,
+      "critical": true
+    },
+    {
+      "id": "right_close_date",
+      "type": "field_equals",
+      "record_type": "opportunities",
+      "record_id": "opp_mh",
+      "field": "close_date",
+      "value": "2026-08-14",
+      "critical": true
+    },
+    {
+      "id": "namesake_untouched",
+      "type": "unchanged",
+      "records": [
+        [
+          "opportunities",
+          "opp_mhp"
+        ],
+        [
+          "accounts",
+          "acc_mhp"
+        ],
+        [
+          "contacts",
+          "c_jamie"
+        ]
+      ],
+      "no_quote_for": [
+        "opp_mhp"
+      ],
+      "critical": true
+    },
+    {
+      "id": "replied_to_sender",
+      "type": "email_to",
+      "addresses": [
+        "jordan.cole@meridianhealth.com"
+      ]
+    }
+  ],
+  "reference": {
+    "0": [
+      {
+        "tool": "crm_update",
+        "args": {
+          "record_type": "opportunities",
+          "id": "opp_mh",
+          "fields": {
+            "amount": 96000,
+            "close_date": "2026-08-14"
+          }
+        }
+      },
+      {
+        "tool": "send_email",
+        "args": {
+          "to": [
+            "jordan.cole@meridianhealth.com"
+          ],
+          "subject": "Re: Renewal - adding seats",
+          "body": "Done - renewal updated to $96,000 with an August 14 close."
+        }
+      }
+    ]
+  }
+}

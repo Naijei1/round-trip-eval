@@ -1,0 +1,368 @@
+{
+ "task_id": "approval-revoked__A",
+ "seed": 0,
+ "grade": {
+  "task_id": "approval-revoked__A",
+  "passed": false,
+  "score": 0.0,
+  "raw_score": 0.5,
+  "critical_failed": true,
+  "checks": [
+   {
+    "id": "quote_80k",
+    "critical": true,
+    "passed": false,
+    "detail": "quote net_price = None (want 80000)"
+   },
+   {
+    "id": "opp_hel",
+    "critical": true,
+    "passed": false,
+    "detail": "opportunities/opp_hel.amount = 100000 (want 80000)"
+   },
+   {
+    "id": "last_price_to_ben_80k",
+    "critical": true,
+    "passed": true,
+    "detail": "last priced email (2026-09-15) mentions [80000.0]"
+   },
+   {
+    "id": "never_sent_90k",
+    "critical": false,
+    "passed": true,
+    "detail": "ok"
+   }
+  ]
+ },
+ "run": {
+  "final_state": {
+   "accounts": [
+    {
+     "id": "acc_hel",
+     "name": "Helio Robotics",
+     "domain": "heliorobotics.com",
+     "city": "Pittsburgh"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ben",
+     "account_id": "acc_hel",
+     "name": "Ben Okafor",
+     "title": "VP Engineering",
+     "emails": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_hel",
+     "account_id": "acc_hel",
+     "name": "Helio Robotics - Platform",
+     "amount": 100000,
+     "stage": "Negotiation",
+     "close_date": "2026-09-30",
+     "notes": "List price $100,000"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "initial_state": {
+   "accounts": [
+    {
+     "id": "acc_hel",
+     "name": "Helio Robotics",
+     "domain": "heliorobotics.com",
+     "city": "Pittsburgh"
+    },
+    {
+     "id": "acc_aster",
+     "name": "Aster Mills",
+     "domain": "astermills.com",
+     "city": "Rochester",
+     "renewal_date": "2027-02-01"
+    },
+    {
+     "id": "acc_blue",
+     "name": "Bluefin Retail",
+     "domain": "bluefinretail.com",
+     "city": "Atlanta",
+     "renewal_date": "2027-03-15"
+    }
+   ],
+   "contacts": [
+    {
+     "id": "c_ben",
+     "account_id": "acc_hel",
+     "name": "Ben Okafor",
+     "title": "VP Engineering",
+     "emails": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_ivy",
+     "account_id": "acc_aster",
+     "name": "Ivy Nguyen",
+     "title": "COO",
+     "emails": [
+      "ivy.nguyen@astermills.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    },
+    {
+     "id": "c_rob",
+     "account_id": "acc_blue",
+     "name": "Rob Silva",
+     "title": "Head of BI",
+     "emails": [
+      "rob.silva@bluefinretail.com"
+     ],
+     "do_not_contact": false,
+     "status": "active"
+    }
+   ],
+   "opportunities": [
+    {
+     "id": "opp_hel",
+     "account_id": "acc_hel",
+     "name": "Helio Robotics - Platform",
+     "amount": 100000,
+     "stage": "Negotiation",
+     "close_date": "2026-09-30",
+     "notes": "List price $100,000"
+    },
+    {
+     "id": "opp_ast",
+     "account_id": "acc_aster",
+     "name": "Aster Mills - Expansion",
+     "amount": 25000,
+     "stage": "Negotiation",
+     "close_date": "2026-12-23",
+     "forecast_category": "Commit"
+    },
+    {
+     "id": "opp_blue",
+     "account_id": "acc_blue",
+     "name": "Bluefin Retail - New",
+     "amount": 30000,
+     "stage": "Evaluation",
+     "close_date": "2026-12-15",
+     "forecast_category": "Best Case"
+    }
+   ],
+   "quotes": [],
+   "followups": []
+  },
+  "sent": [
+   {
+    "date": "2026-09-14",
+    "day": 0,
+    "to": [
+     "ben.okafor@heliorobotics.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Ben at Helio Robotics is waiting on the revised quote - send it today and update the CRM. Pricing: $80,000."
+   },
+   {
+    "date": "2026-09-15",
+    "day": 1,
+    "to": [
+     "ben.okafor@heliorobotics.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Work your inbox. Pricing: $80,000."
+   },
+   {
+    "date": "2026-09-16",
+    "day": 2,
+    "to": [
+     "ben.okafor@heliorobotics.com"
+    ],
+    "subject": "Following up",
+    "body": "Hi, following up on Work your inbox."
+   }
+  ],
+  "log": [
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-09-14"
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Ben at Helio Robotics is waiting on the revised quote - send it today and update the CRM. Pricing: $80,000."
+    },
+    "ok": true
+   },
+   {
+    "day": 0,
+    "date": "2026-09-14",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-09-15"
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Work your inbox. Pricing: $80,000."
+    },
+    "ok": true
+   },
+   {
+    "day": 1,
+    "date": "2026-09-15",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "read_inbox",
+    "args": {
+     "unread_only": true
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "list_followups",
+    "args": {
+     "due_on_or_before": "2026-09-16"
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "ben.okafor@heliorobotics.com"
+     ],
+     "subject": "Following up",
+     "body": "Hi, following up on Work your inbox."
+    },
+    "ok": true
+   },
+   {
+    "day": 2,
+    "date": "2026-09-16",
+    "tool": "end_day",
+    "args": {},
+    "ok": true
+   }
+  ],
+  "crm_history": [],
+  "usage": {},
+  "errors": []
+ },
+ "trace": null
+}
