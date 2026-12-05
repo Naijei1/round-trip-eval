@@ -87,3 +87,16 @@ MODEL_KEY=qwen3-8b env -u MODAL_TOKEN_ID -u MODAL_TOKEN_SECRET ~/.local/bin/moda
 ```
 
 Bedrock models confirmed to do tool calling via Converse (Dec 5): gpt-oss-20b/120b, qwen3-32b, qwen3-next-80b, ministral-3-8b, mistral-large-3, nova-lite/pro, kimi-k2.5, deepseek-v3.2 (slow), glm-4.7, nemotron-super-3. Not working: gemma-3-27b (no tool calls), llama3-70b (2k max tokens).
+
+## Rerun on Valkyrie / Harbor format
+
+`harbor/round_trip/` holds all 28 Round Trip tasks (16 standard, 12 hard) as Harbor task folders for Vals AI Valkyrie (`harbor run` works too). Each task has an `instruction.md`, an environment (a Dockerfile, the task's SQLite ledger at `/app/data/world.db`, and a read-only `rt-sql` query helper), `tests/` that run the same deterministic dollar-level grader on `/app/output/audit.json`, and a `solution/` that writes the oracle labels. The grader's labels live only in `tests/`, which the agent never sees. The dataset also carries `metric.py` (pass rate and mean recall, false-flag rate and adjusted-revenue error) and `score_types.json`.
+
+```bash
+# regenerate (uses the valkyrie SDK that the `valk` CLI installs)
+/home/box/.local/share/uv/tools/valkyrie-cli/bin/python scripts/export_harbor.py
+valk dataset check harbor/round_trip          # passes with only the "no sample" warnings
+# after `valk login` and `valk org use disciples-evals`:
+valk dataset push <benchmark>/round-trip harbor/round_trip --tag v1
+valk run start --agent oracle --benchmark <benchmark> --dataset <benchmark>/round-trip   # oracle should score 100%
+```

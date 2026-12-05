@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = ["/app/output"]
+
+[task]
+name = "round-trip/round-trip-hard-s100-t6"
+
+[metadata]
+seed = 100
+grading = "deterministic-code"
+target = "Fenn Cloud"
+category = "hard"
+tags = ["round-trip", "revenue-recognition", "forensic-accounting", "hard", "H_T4_derived_fv", "H_T4_derived_fv"]
+
+[metadata.valkyrie]
+verifier_result_file = "details.json"
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120.0
+
+[verifier.environment]
+cpus = 1.0
+memory_mb = 1024
+storage_mb = 1024
