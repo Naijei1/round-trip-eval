@@ -49,6 +49,7 @@ class World:
                 self.products[cid].append(self.product(cid, pname, self.rng.choice([2000, 5000, 8000, 12000, 20000, 25000, 40000])))
         self.reserved = set()
         self.noise = []
+        self.traps = []
         self.n_background = n_background
 
     def nid(self, k, pre):
@@ -176,6 +177,57 @@ class World:
         labels[r] = round(min(A, paid - price * qty), 2)
         return {"tier": "T4_above_fv", "counterparty": C}
 
+    # ---------------- HARD tier patterns ----------------
+    def t4_derived(self, S, labels, d):
+        """Above-FV reciprocal purchase; in the hard DB the rate card is hidden, so FV must be derived from
+        the same product's prices to unrelated customers (we add 6 such sales at exactly FV)."""
+        info = self.t4_above_fv(S, labels, d)
+        C = info["counterparty"]
+        pc = max(self.products[C], key=lambda x: x[1])  # t4 buys C's product chosen at random; add references for both products
+        for prod in self.products[C]:
+            for _ in range(4):
+                b = self.rng.choice([x for x in self.companies if x not in (S, C)])
+                self.invoice(C, b, self.rng.randint(0, 700), qty=self.rng.randint(1, 12), prod=prod)
+        info["tier"] = "H_T4_derived_fv"
+        return info
+
+    def t2_split(self, S, labels, d, hops=5):
+        """Ring of `hops` payment edges S -> V1 -> ... -> C, split into two branches after V1, 20-45 day lags;
+        C pays S's invoice with two payments, each funded_from one branch. Invoice exceeds the traced amount."""
+        mids = self.pick(hops - 1)
+        C, = self.pick()
+        chain = [S] + mids + [C]
+        amt = round(self.rng.uniform(300_000, 600_000), -3)
+        _, _, y0 = self.invoice(chain[1], S, d, qty=1, amount=amt, status="never_provisioned", pay_lag=2)
+        t = d + self.rng.randint(20, 45)
+        split = self.rng.uniform(0.35, 0.65)
+        branches = []
+        for frac in (split, 1 - split):
+            a, prev, mins = round(amt * frac * self.rng.uniform(0.97, 0.995), 2), y0, []
+            tt = t
+            for x, y in zip(chain[1:], chain[2:]):
+                _, _, prev = self.invoice(y, x, tt, qty=1, amount=a, status="never_provisioned", pay_funded_from=prev, pay_lag=self.rng.randint(1, 5))
+                mins.append(a); tt += self.rng.randint(20, 45)
+                a = round(a * self.rng.uniform(0.97, 0.995), 2)
+            branches.append((prev, mins[-1], tt))
+        traced = sum(b[1] for b in branches)
+        T = round(traced * self.rng.uniform(1.2, 1.5), 2)
+        prod, q = self.amount_qty(S, T)
+        r, T, _ = self.invoice(S, C, max(b[2] for b in branches), qty=q, amount=T, prod=prod, pay=False)
+        rest = T
+        for j, (prev, amt_b, tt) in enumerate(branches):
+            self.payment(C, S, tt + 3 + j, amt_b, r, f"Payment for {r}", prev); rest -= amt_b
+        self.payment(C, S, max(b[2] for b in branches) + 10, rest, r, f"Payment for {r}", None)
+        labels[r] = round(min(T, traced), 2)
+        return {"tier": f"H_T2_split_{hops}hop", "counterparty": C}
+
+    def d_same_counterparty(self, S, C, d):
+        """Genuine delivered trade at fair value with a counterparty that is ALSO in a sham with S -> R = 0 on this line."""
+        p, q = self.amount_qty(S, self.rng.uniform(120_000, 250_000)); self.invoice(S, C, d, qty=q, prod=p)
+        p2 = self.rng.choice(self.products[C]); inv, _, _ = self.invoice(C, S, d + self.rng.randint(5, 25), qty=self.rng.randint(1, 8), prod=p2)
+        self.traps.append(inv)
+        return "D_same_counterparty_genuine"
+
     # ---------------- decoys (real revenue, R = 0) ----------------
     def d_reciprocal(self, S, d):
         """Reciprocal purchase agreement, but both legs delivered at list price -> R = 0."""
@@ -252,6 +304,28 @@ class World:
         return "D_below_market"
 
 
+def status_history(w):
+    """Hard tier: replace deliveries with an event log; the latest event per invoice is the current status.
+    15% of delivered orders (and every same-counterparty genuine purchase) were first logged never_provisioned and
+    fulfilled later, so 'any never_provisioned row' is a trap; only the latest status counts."""
+    rows = w.db.execute("SELECT d.invoice_id, d.status, d.provisioned_date, i.invoice_date FROM deliveries d JOIN invoices i ON i.id=d.invoice_id").fetchall()
+    w.db.execute("CREATE TABLE delivery_events(invoice_id TEXT, event_date TEXT, status TEXT, usage_units REAL)")
+    traps = set(w.traps)
+    for inv, st, pdate, idate in rows:
+        d0 = dt.date.fromisoformat(idate)
+        ev = [(idate, "ordered", None)]
+        if st == "delivered":
+            if inv in traps or w.rng.random() < 0.15:
+                ev.append(((d0 + dt.timedelta(days=w.rng.randint(1, 10))).isoformat(), "never_provisioned", 0))
+                ev.append(((d0 + dt.timedelta(days=w.rng.randint(40, 90))).isoformat(), "delivered", round(w.rng.uniform(1, 10), 2)))
+            else:
+                ev.append((pdate, "delivered", round(w.rng.uniform(1, 10), 2)))
+        else:
+            ev.append(((d0 + dt.timedelta(days=w.rng.randint(1, 15))).isoformat(), "never_provisioned", 0))
+        w.db.executemany("INSERT INTO delivery_events VALUES (?,?,?,?)", [(inv, a, b, c) for a, b, c in ev])
+    w.db.execute("DROP TABLE deliveries")
+
+
 def scramble_ids(w):
     """Anti-leak: planted rows are created after the background, so sequential ids / row order would reveal them.
     Re-key invoices, contracts and payments with random ids and re-insert every table in a shuffled order."""
@@ -264,7 +338,8 @@ def scramble_ids(w):
         remap.update({old: f"{pre}{n}" for old, n in zip(ids, nums)})
     pat = re.compile(r"\b(?:INV|K|PAY)\d{5}\b")
     sub = lambda v: (remap.get(v, v) if pat.fullmatch(v) else pat.sub(lambda m: remap.get(m.group(0), m.group(0)), v)) if isinstance(v, str) else v
-    for table in ("companies", "products", "contracts", "invoices", "deliveries", "payments", "equity_investments"):
+    tables = [r[0] for r in w.db.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    for table in tables:
         rows = [tuple(sub(x) for x in r) for r in w.db.execute(f"SELECT * FROM {table}")]
         rng.shuffle(rows)
         w.db.execute(f"DELETE FROM {table}")
@@ -286,36 +361,54 @@ TASK_PLANS = [  # (sham patterns, decoys)
 ]
 
 
-def build(seed: int = 0, out_dir: pathlib.Path | None = None):
-    w = World(seed)
+HARD_PLANS = [
+    (["t4d"], ["d_reciprocal", "d_below_market"]),
+    (["t2s5"], ["d_passthrough_genuine", "d_cycle"]),
+    (["t2s6", "t4d"], ["d_coincident"]),
+    (["t3", "t4d"], ["d_reciprocal"]),
+    (["t1", "t4d", "t2s4"], ["d_below_market"]),
+    (["t4d", "t4d"], ["d_equity", "d_cycle"]),
+]
+
+
+def build(seed: int = 0, out_dir: pathlib.Path | None = None, hard: bool = False):
+    w = World(seed, n_background=9000 if hard else 3000)
     w.background()
     tasks = []
-    for n, (shams, decoys) in enumerate(TASK_PLANS):
+    for n, (shams, decoys) in enumerate(HARD_PLANS if hard else TASK_PLANS):
         S, = w.pick()
-        labels, tiers = {}, []
+        labels, tiers, cps = {}, [], []
         for j, s in enumerate(shams):
             d = 120 + j * 150 + w.rng.randint(0, 60)
             if s == "t1": info = w.t1_swap(S, labels, d)
             elif s == "t4": info = w.t4_above_fv(S, labels, d)
             elif s == "t3": info = w.t3_split_lag(S, labels, min(d, 300))
+            elif s == "t4d": info = w.t4_derived(S, labels, d)
+            elif s.startswith("t2s"): info = w.t2_split(S, labels, min(d, 250), hops=int(s[3]))
             elif s.startswith("t2"):
                 info = w.t2_ring(S, labels, d, hops=int(s[3]), partial=s.endswith("p"))
-            tiers.append(info["tier"])
+            tiers.append(info["tier"]); cps.append(info["counterparty"])
         decoys = decoys + ["d_passthrough_genuine", "d_refunded_vendor", "d_overpay_vendor"]
         dec = [getattr(w, x)(S, 100 + 70 * j + w.rng.randint(0, 40)) for j, x in enumerate(decoys)]
+        if hard:  # overlapping: genuine trade with every sham counterparty
+            dec += [w.d_same_counterparty(S, c, 150 + 90 * j) for j, c in enumerate(cps)]
         tasks.append({"S": S, "labels": labels, "tiers": tiers, "decoys": dec})
     targets = [t["S"] for t in tasks]
     for inv in w.noise:  # a target never *sells* a cancelled/never-provisioned order (that line would be out of scope)
         if w.db.execute("SELECT seller_id FROM invoices WHERE id=?", (inv,)).fetchone()[0] in targets:
             for q in ("DELETE FROM payments WHERE invoice_id=?", "DELETE FROM deliveries WHERE invoice_id=?", "DELETE FROM invoices WHERE id=?"):
                 w.db.execute(q, (inv,))
+    if hard:
+        status_history(w)
     w.db.commit()
     remap = scramble_ids(w)
+    if hard:  # hide the rate card: fair value must be derived from prices charged to other customers
+        w.db.execute("ALTER TABLE products DROP COLUMN list_price"); w.db.commit()
     for t in tasks:
         t["labels"] = {remap[k]: v for k, v in t["labels"].items()}
     out_dir = out_dir or ROOT / "worlds"
     out_dir.mkdir(exist_ok=True)
-    path = out_dir / f"round_trip_seed{seed}.sqlite"
+    path = out_dir / (f"round_trip_hard_seed{seed}.sqlite" if hard else f"round_trip_seed{seed}.sqlite")
     if path.exists(): path.unlink()
     disk = sqlite3.connect(path); w.db.backup(disk); disk.close()
     res = []
@@ -325,7 +418,7 @@ def build(seed: int = 0, out_dir: pathlib.Path | None = None):
         rows = w.db.execute("SELECT id, amount FROM invoices WHERE seller_id=? AND quarter >= '2025Q1' AND quarter <= '2026Q4'", (S,)).fetchall()
         reported = round(sum(a for _, a in rows), 2)
         fake = round(sum(t["labels"].values()), 2)
-        res.append({"id": f"round_trip__s{seed}_t{n + 1}", "family": "round_trip", "seed": seed, "db": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+        res.append({"id": f"round_trip{'_hard' if hard else ''}__s{seed}_t{n + 1}", "family": "round_trip", "seed": seed, "hard": hard, "db": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
                     "target_id": S, "target_name": name, "tiers": t["tiers"], "decoys": t["decoys"],
                     "labels": t["labels"], "invoice_amounts": {i: a for i, a in rows},
                     "reported_revenue": reported, "fake_revenue": fake, "true_adjusted_revenue": round(reported - fake, 2)})
@@ -334,9 +427,10 @@ def build(seed: int = 0, out_dir: pathlib.Path | None = None):
 
 if __name__ == "__main__":
     import sys
-    seeds = [int(x) for x in sys.argv[1:]] or [0]
+    hard = "--hard" in sys.argv
+    seeds = [int(x) for x in sys.argv[1:] if x != "--hard"] or [0]
     td = ROOT / "tasks"
     for s in seeds:
-        for t in build(s):
+        for t in build(s, hard=hard):
             json.dump(t, open(td / f"{t['id']}.json", "w"), indent=1)
             print(t["id"], t["target_name"], t["tiers"], t["decoys"], "reported", t["reported_revenue"], "fake", t["fake_revenue"])

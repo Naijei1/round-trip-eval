@@ -11,9 +11,12 @@ ROOT = pathlib.Path(__file__).parent
 RES = ROOT / "results" / "round_trip"
 
 
+TIER = "round_trip"
+
+
 def tasks(seeds):
     out = []
-    for s in seeds: out += [json.load(open(f)) for f in sorted(glob.glob(str(ROOT / f"tasks/round_trip__s{s}_t*.json")))]
+    for s in seeds: out += [json.load(open(f)) for f in sorted(glob.glob(str(ROOT / f"tasks/{TIER}__s{s}_t*.json")))]
     return out
 
 
@@ -44,7 +47,12 @@ def main():
     ap.add_argument("--seeds", default="0"); ap.add_argument("--backend", default="bedrock"); ap.add_argument("--model")
     ap.add_argument("--base-url"); ap.add_argument("--api-key-env", default="NONE"); ap.add_argument("--label"); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-steps", type=int, default=40)
-    a = ap.parse_args(); seeds = [int(x) for x in a.seeds.split(",")]
+    ap.add_argument("--no-think", action="store_true", help="vLLM Qwen3: disable thinking via chat_template_kwargs")
+    ap.add_argument("--tier", default="standard", choices=["standard", "hard"])
+    a = ap.parse_args()
+    global TIER, RES
+    if a.tier == "hard": TIER, RES = "round_trip_hard", ROOT / "results" / "round_trip_hard"
+    seeds = [int(x) for x in a.seeds.split(",")]
     if a.cmd == "baselines":
         for name, fn in BASELINES.items():
             rows = []
@@ -53,6 +61,7 @@ def main():
             save("baseline_" + name, rows)
     elif a.cmd == "run":
         model = make_model(a.backend, a.model, base_url=a.base_url, api_key=os.environ.get(a.api_key_env, "none"))
+        if a.no_think: model.extra_body = {"chat_template_kwargs": {"enable_thinking": False}}
         name = a.label or a.model
         tdir = RES / re.sub(r"[^A-Za-z0-9._-]+", "_", name) / "traces"; tdir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()

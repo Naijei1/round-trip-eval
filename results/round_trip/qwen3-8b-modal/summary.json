@@ -1,0 +1,188 @@
+{
+ "summary": {
+  "name": "qwen3-8b-modal",
+  "n": 8,
+  "pass_rate": 0.0,
+  "fake_usd_caught": 0.276,
+  "real_usd_wrongly_flagged": 0.0844,
+  "mean_adj_error": 0.5358,
+  "submitted": 5,
+  "tokens_in": 286422,
+  "tokens_out": 7224,
+  "wall_s": 116
+ },
+ "rows": [
+  {
+   "task_id": "round_trip__s0_t1",
+   "tiers": [
+    "T1_swap"
+   ],
+   "fake": 284400.0,
+   "real": 1964748.54,
+   "recall_usd": 1.0,
+   "false_flag_rate": 0.2497,
+   "adj_error": 0.3642,
+   "caught_usd": 284400.0,
+   "wrong_usd": 490600.0,
+   "passed": false,
+   "submitted": true,
+   "usage": {
+    "in": 26050,
+    "out": 894,
+    "turns": 8
+   },
+   "error": null
+  },
+  {
+   "task_id": "round_trip__s0_t2",
+   "tiers": [
+    "T1_swap",
+    "T4_above_fv"
+   ],
+   "fake": 390817.62,
+   "real": 1437110.79,
+   "recall_usd": 0.0,
+   "false_flag_rate": 0.1113,
+   "adj_error": 0.1606,
+   "caught_usd": 0.0,
+   "wrong_usd": 160000.0,
+   "passed": false,
+   "submitted": true,
+   "usage": {
+    "in": 28328,
+    "out": 948,
+    "turns": 8
+   },
+   "error": null
+  },
+  {
+   "task_id": "round_trip__s0_t3",
+   "tiers": [
+    "T2_ring_3hop"
+   ],
+   "fake": 267323.36,
+   "real": 2468813.17,
+   "recall_usd": 0.0,
+   "false_flag_rate": 0.0,
+   "adj_error": 1.0,
+   "caught_usd": 0,
+   "wrong_usd": 0,
+   "passed": false,
+   "submitted": false,
+   "usage": {
+    "in": 63240,
+    "out": 1248,
+    "turns": 8
+   },
+   "error": "BadRequestError: Error code: 400 - This model's maximum context length is 16384 tokens. However, you requested 0 output tokens and your prompt contains at least 16385 input tokens, for a total of at least 16385 tokens"
+  },
+  {
+   "task_id": "round_trip__s0_t4",
+   "tiers": [
+    "T2_ring_5hop_partial"
+   ],
+   "fake": 469737.95,
+   "real": 3191663.3499999996,
+   "recall_usd": 0.0,
+   "false_flag_rate": 0.0,
+   "adj_error": 1.0,
+   "caught_usd": 0,
+   "wrong_usd": 0,
+   "passed": false,
+   "submitted": false,
+   "usage": {
+    "in": 45435,
+    "out": 822,
+    "turns": 6
+   },
+   "error": "BadRequestError: Error code: 400 - This model's maximum context length is 16384 tokens. However, you requested 0 output tokens and your prompt contains at least 16385 input tokens, for a total of at least 16385 tokens"
+  },
+  {
+   "task_id": "round_trip__s0_t5",
+   "tiers": [
+    "T3_split_lag"
+   ],
+   "fake": 268500.0,
+   "real": 2715061.12,
+   "recall_usd": 0.0,
+   "false_flag_rate": 0.0,
+   "adj_error": 1.0,
+   "caught_usd": 0,
+   "wrong_usd": 0,
+   "passed": false,
+   "submitted": false,
+   "usage": {
+    "in": 51330,
+    "out": 889,
+    "turns": 6
+   },
+   "error": "BadRequestError: Error code: 400 - This model's maximum context length is 16384 tokens. However, you requested 0 output tokens and your prompt contains at least 16385 input tokens, for a total of at least 16385 tokens"
+  },
+  {
+   "task_id": "round_trip__s0_t6",
+   "tiers": [
+    "T4_above_fv"
+   ],
+   "fake": 100205.23,
+   "real": 1879561.65,
+   "recall_usd": 0.0,
+   "false_flag_rate": 0.1341,
+   "adj_error": 0.0808,
+   "caught_usd": 0.0,
+   "wrong_usd": 252000.0,
+   "passed": false,
+   "submitted": true,
+   "usage": {
+    "in": 19490,
+    "out": 715,
+    "turns": 6
+   },
+   "error": null
+  },
+  {
+   "task_id": "round_trip__s0_t7",
+   "tiers": [
+    "T2_ring_4hop",
+    "T3_split_lag"
+   ],
+   "fake": 742237.92,
+   "real": 1755766.0899999999,
+   "recall_usd": 0.5122,
+   "false_flag_rate": 0.1549,
+   "adj_error": 0.1765,
+   "caught_usd": 380137.92,
+   "wrong_usd": 272000.0,
+   "passed": false,
+   "submitted": true,
+   "usage": {
+    "in": 23550,
+    "out": 751,
+    "turns": 7
+   },
+   "error": null
+  },
+  {
+   "task_id": "round_trip__s0_t8",
+   "tiers": [
+    "T1_swap",
+    "T2_ring_3hop",
+    "T4_above_fv"
+   ],
+   "fake": 682865.67,
+   "real": 3490781.33,
+   "recall_usd": 0.3226,
+   "false_flag_rate": 0.1203,
+   "adj_error": 0.504,
+   "caught_usd": 220272.56,
+   "wrong_usd": 419999.59,
+   "passed": false,
+   "submitted": true,
+   "usage": {
+    "in": 28999,
+    "out": 957,
+    "turns": 8
+   },
+   "error": null
+  }
+ ]
+}

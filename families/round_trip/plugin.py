@@ -33,6 +33,11 @@ TOOLS = [
 ]
 
 
+SYSTEM_HARD = SYSTEM.replace("deliveries(invoice_id, status, provisioned_date, usage_units)  -- provider's system of record: status 'delivered' or 'never_provisioned'",
+    "delivery_events(invoice_id, event_date, status, usage_units)  -- provider's system-of-record event log (ordered / delivered / never_provisioned); the LATEST event per invoice is its current status").replace("products(id, company_id, name, list_price)  -- list_price: per-unit standalone price the company charges unrelated customers",
+    "products(id, company_id, name)  -- there is no rate card: a product's fair value is the per-unit price its provider charges unrelated customers, observable from invoices")
+
+
 def user_prompt(task):
     return (f"Audit the revenue of {task['target_name']} (company id {task['target_id']}) for 2025Q1-2026Q4. "
             "Identify every one of its revenue invoices that is fully or partly not real revenue under the principle above, give the non-revenue amount for each, "
@@ -60,7 +65,7 @@ def run_sql(con, q):
 
 def run_agent(task, model, max_steps=40, trace=None):
     con = connect(task)
-    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user_prompt(task)}]
+    msgs = [{"role": "system", "content": SYSTEM_HARD if task.get("hard") else SYSTEM}, {"role": "user", "content": user_prompt(task)}]
     usage, sub, err = {"in": 0, "out": 0, "turns": 0}, None, None
     for _ in range(max_steps):
         try:

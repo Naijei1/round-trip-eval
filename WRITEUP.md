@@ -59,7 +59,7 @@ For each audited company the grader knows the exact set of fake and real revenue
 All three fail every task (Results). An oracle that submits the labels passes 100%.
 
 ## How it maps to the judging criteria
-1. **Better than what exists:** see gap above. 2. **Expert-quality tasks:** each label follows ASC 606/IFRS 15 and was cross-checked by two independent model auditors; matters because revenue quality drives valuation. 3. **Trustworthy grader:** deterministic code, evidence stipulated, no LLM judge. 4. **Separates models:** pass rates range from 0% to 100% across the 5 models that completed the full 16-task run (Haiku 5.5 and Qwen3-8B partial or skipped; see Results). All baselines score 0%. 5. **Standard format:** SQLite worlds plus JSON tasks and a code grader on the `revkit` harness in this repo; reruns from a seed.
+1. **Better than what exists:** see gap above. 2. **Expert-quality tasks:** each label follows ASC 606/IFRS 15 and was cross-checked by two independent model auditors; matters because revenue quality drives valuation. 3. **Trustworthy grader:** deterministic code, evidence stipulated, no LLM judge. 4. **Separates models:** on the standard tier, pass rates run from 0% (gpt-oss-120b, Qwen3-8B) to 100% (GPT-6.2 Sol, Opus 5.5). The hard tier splits the frontier: GPT-6.2 Sol 100%, Opus 5.5 83%, Sonnet 5.5 75%. All baselines score 0% on both tiers. 5. **Standard format:** SQLite worlds plus JSON tasks and a code grader on the `revkit` harness in this repo; reruns from a seed.
 
 ## Limitations
 - **Expert review:** so far only LLMs have reviewed the rule (four rounds with Opus 5.5 and GPT-6.2 Sol); no human CPA has signed off.
@@ -76,8 +76,10 @@ All three fail every task (Results). An oracle that submits the labels passes 10
 | gpt-6.2-sol | 100% | 100.0% | 0.0% | 0.0% | 16/16 |
 | opus-5-5 | 100% | 100.0% | 0.5% | 0.2% | 16/16 |
 | sonnet-5-5 | 94% | 99.7% | 1.0% | 1.3% | 16/16 |
+| haiku-5-5 | 12% | 28.9% | 1.4% | 65.5% | 6/16 |
 | kimi-k2.5 | 6% | 40.0% | 4.2% | 72.7% | 5/16 |
 | gpt-oss-120b | 0% | 15.7% | 6.6% | 20.2% | 16/16 |
+| qwen3-8b-modal | 0% | 27.6% | 8.4% | 53.6% | 5/8 |
 | baseline_flag_every_reciprocal | 0% | 61.2% | 30.3% | 25.1% | 16/16 |
 | baseline_flag_none | 0% | 0.0% | 0.0% | 17.9% | 16/16 |
 | baseline_naive_cycle_detector | 0% | 100.0% | 79.8% | 80.6% | 16/16 |
@@ -91,12 +93,36 @@ All three fail every task (Results). An oracle that submits the labels passes 10
   - Frontier closed models (GPT-6.2 Sol, Opus 5.5, Sonnet 5.5) nearly saturate v3. Their misses are a few wrongly flagged decoys and adjusted-revenue arithmetic.
   - Open models fail differently. gpt-oss-120b submits every time but misses most traced and partial fake revenue. Kimi K2.5 explores until the 40-step cap and submits on only a minority of tasks.
   - Every trivial baseline fails all 16 tasks. The naive cycle detector catches most of the fake dollars but flags most of the real revenue.
+- **Smaller and open models:**
+  - qwen3-8b-modal is Qwen3-8B on Naijei's Modal vLLM endpoint (A10G), seed 0 only (8 tasks), thinking disabled and a 20-step cap. With thinking on, it was too slow to finish before the deadline.
+  - Haiku 5.5 and Kimi K2.5 often ran out of the 40-step budget without submitting; a missing submission scores as a fail.
 - **Iteration history (honest):**
   - v1: Opus caught 100% of fake dollars on seed 0. The `never_provisioned` and `funded_from` columns plus sequential IDs made planted rows easy to find; GPT literally queried `id >= <first planted id>`.
   - v2: added decoys that reuse those signals legitimately and scrambled IDs and row order.
   - v3: added 390 refunded never-provisioned noise orders and hardened the grader after an Opus code review.
   - v2 results are archived in `results/round_trip/_v2/` (Opus 94%, Sonnet 75%, GPT 100%, Kimi 6%, gpt-oss 0% pass).
 - **The headline:** frontier models already do this well once the evidence is in a queryable ledger. The open and mid-size models we tested do not.
+
+## Hard tier (separate; standard-tier results above are unchanged)
+The hard tier keeps the same rule and grader, and still has no INDETERMINATE cases. Difficulty comes from finding evidence and doing the math:
+1. **Derived fair value.** The rate card is removed from the hard database. Overpayment can only be computed from the same product's per-unit prices to other customers.
+2. **Long split traces.** 4-, 5- and 6-hop rings split into two `funded_from` branches after the first hop, with 20-45-day lags. The customer pays the invoice with two traced payments plus untraced money of its own. Only the traced part is fake.
+3. **Overlapping counterparties.** Every sham counterparty also does genuine, delivered, fair-value trade with the audited company.
+4. **Three times the background noise.** About 10,000 invoices per world, with the same 40-step cap.
+5. **Status history.** Deliveries are an event log where the latest event wins. 15% of genuinely delivered orders, including every same-counterparty genuine purchase, were first logged `never_provisioned` and fulfilled later.
+
+Scope: seeds 100 and 101, 6 tasks each (12 total), one run per model per task. The oracle passes 100% and all three baselines pass 0%.
+
+| Model / baseline | Pass rate | Fake $ caught | Real $ wrongly flagged | Mean adj. revenue error | Submitted |
+|---|---|---|---|---|---|
+| gpt-6.2-sol | 100% | 100.0% | 0.0% | 0.0% | 12/12 |
+| opus-5-5 | 83% | 87.2% | 0.6% | 1.5% | 12/12 |
+| sonnet-5-5 | 75% | 91.9% | 1.0% | 10.0% | 11/12 |
+| baseline_flag_every_reciprocal | 0% | 100.0% | 49.5% | 51.7% | 12/12 |
+| baseline_flag_none | 0% | 0.0% | 0.0% | 9.5% | 12/12 |
+| baseline_naive_cycle_detector | 0% | 100.0% | 96.7% | 96.8% | 12/12 |
+
+Chart: `results/round_trip_hard_chart.png`. The hard tier separates Opus 5.5 from GPT-6.2 Sol. Opus's misses are partial recall on the 6-hop split ring and on the task with three sham patterns, where it found some but not all of the fake revenue. GPT-6.2 Sol still scores 100%, so this tier does not yet bound the strongest model.
 
 ## References
 SEC LR-17745 https://www.sec.gov/enforcement-litigation/litigation-releases/lr-17745 · SEC LR-19147 https://www.sec.gov/enforcement-litigation/litigation-releases/lr-19147 · SEC 2004-148 (Qwest) https://www.sec.gov/newsroom/press-releases/2004-148-sec-charges-qwest-communications-international-inc-multi-faceted-accounting-financial-reporting · IFRS 15 staff paper https://www.ifrs.org/content/dam/ifrs/meetings/2024/april/iasb/ap6f-ifrs15-pir-determining-transaction-price-cpc-sfc.pdf · PCAOB AS 2401 https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 · IBM AMLworld https://proceedings.neurips.cc/paper_files/paper/2023/file/5f38404edff6f3f642d6fa5892479c42-Paper-Datasets_and_Benchmarks.pdf · ForensicBench https://aclanthology.org/2026.emnlp-industry.147.pdf · Fortune https://fortune.com/2025/09/28/nvidia-openai-circular-financing-ai-bubble/ · cloud-provider filing https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/R10.htm

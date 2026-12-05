@@ -13,6 +13,13 @@ cd /workspace/hackathon-eval
 .venv/bin/python run_round_trip.py report                  # results/round_trip/RESULTS.md
 .venv/bin/python scripts/round_trip_chart.py               # results/round_trip_chart.png
 .venv/bin/python -m pytest -q tests
+# HARD tier: rate card hidden (derive FV), 4-6 hop split traces, overlapping counterparties, 3x noise, status history
+.venv/bin/python families/round_trip/gen.py --hard 100 101
+.venv/bin/python run_round_trip.py baselines --tier hard --seeds 100,101
+.venv/bin/python run_round_trip.py run --tier hard --backend bedrock --model us.anthropic.claude-opus-5-5 --label opus-5-5 --seeds 100,101 --workers 12
+.venv/bin/python run_round_trip.py report --tier hard && .venv/bin/python scripts/round_trip_chart.py round_trip_hard
+# interrupted/partial run: grade whatever traces exist
+.venv/bin/python run_round_trip.py collect --tier hard --label haiku-5-5 --seeds 100,101
 ```
 
 - **Family:** `families/round_trip/gen.py` is the seeded generator, with plant-time ground-truth labels. `plugin.py` has the tools, prompt, code grader and baselines.
