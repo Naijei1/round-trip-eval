@@ -118,11 +118,12 @@ Scope: seeds 100 and 101, 6 tasks each (12 total), one run per model per task. T
 | gpt-6.2-sol | 100% | 100.0% | 0.0% | 0.0% | 12/12 |
 | opus-5-5 | 83% | 87.2% | 0.6% | 1.5% | 12/12 |
 | sonnet-5-5 | 75% | 91.9% | 1.0% | 10.0% | 11/12 |
+| haiku-5-5 (partial: interrupted at deadline) | 44% | 71.4% | 2.8% | 16.4% | 8/9 |
 | baseline_flag_every_reciprocal | 0% | 100.0% | 49.5% | 51.7% | 12/12 |
 | baseline_flag_none | 0% | 0.0% | 0.0% | 9.5% | 12/12 |
 | baseline_naive_cycle_detector | 0% | 100.0% | 96.7% | 96.8% | 12/12 |
 
-Chart: `results/round_trip_hard_chart.png`. The hard tier separates Opus 5.5 from GPT-6.2 Sol. Opus's misses are partial recall on the 6-hop split ring and on the task with three sham patterns, where it found some but not all of the fake revenue. GPT-6.2 Sol still scores 100%, so this tier does not yet bound the strongest model.
+Chart: `results/round_trip_hard_chart.png`. The hard tier separates Opus 5.5 from GPT-6.2 Sol. Opus's misses are partial recall on the 6-hop split ring and on the task with three sham patterns, where it found some but not all of the fake revenue. GPT-6.2 Sol still scores 100%, so this tier does not yet bound the strongest model. Haiku 5.5 was stopped at the deadline: 9 of 12 tasks completed, the other 3 not counted.
 
 ## References
 SEC LR-17745 https://www.sec.gov/enforcement-litigation/litigation-releases/lr-17745 · SEC LR-19147 https://www.sec.gov/enforcement-litigation/litigation-releases/lr-19147 · SEC 2004-148 (Qwest) https://www.sec.gov/newsroom/press-releases/2004-148-sec-charges-qwest-communications-international-inc-multi-faceted-accounting-financial-reporting · IFRS 15 staff paper https://www.ifrs.org/content/dam/ifrs/meetings/2024/april/iasb/ap6f-ifrs15-pir-determining-transaction-price-cpc-sfc.pdf · PCAOB AS 2401 https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 · IBM AMLworld https://proceedings.neurips.cc/paper_files/paper/2023/file/5f38404edff6f3f642d6fa5892479c42-Paper-Datasets_and_Benchmarks.pdf · ForensicBench https://aclanthology.org/2026.emnlp-industry.147.pdf · Fortune https://fortune.com/2025/09/28/nvidia-openai-circular-financing-ai-bubble/ · cloud-provider filing https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/R10.htm

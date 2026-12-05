@@ -15,7 +15,7 @@
 **0:55-1:15 | Results.** On screen: `results/round_trip_chart.png`.
 "The grader is pure code: dollars of fake revenue caught versus dollars of real revenue wrongly flagged. A naive cycle detector catches all the fake money but flags 80% of the real money, and it fails every task. On the standard tier, GPT-6.2 Sol and Opus 5.5 pass 100%, Sonnet passes 94%, and Haiku, Kimi, gpt-oss and Qwen pass 12% or less."
 On screen: `results/round_trip_hard_chart.png`.
-"On the hard tier, fair value is hidden, traces split across six hops, and delivery status changes over time. Opus drops to 83% while GPT-6.2 Sol still aces it. [Read the Sonnet and Haiku hard-tier numbers from WRITEUP.md.]"
+"On the hard tier, fair value is hidden, traces split across six hops, and delivery status changes over time. Opus drops to 83% while GPT-6.2 Sol still aces it. Sonnet drops to 75%."
 
 **1:15-1:25 | Close.**
 "Round Trip checks a model's revenue claims against what actually happened in the records. It's seeded, rerunnable, and graded entirely by code."
