@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).parent
 
 def load_tasks(pattern):
     files = sorted(glob.glob(str(ROOT / "tasks" / f"{pattern}.json")))
-    return [json.load(open(f)) for f in files]
+    return [t for t in (json.load(open(f)) for f in files) if "days" in t]  # revkit CRM tasks only; round_trip uses run_round_trip.py
 
 
 def slug(s):

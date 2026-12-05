@@ -1,3 +1,27 @@
+# Round Trip (main eval): quickstart
+
+Can an AI auditor remove circular "round-trip" revenue from a company's books without wrongly flagging real reciprocal trade?
+150 fictional companies, ~3,000+ invoices over 8 quarters, in SQLite. Write-up: `WRITEUP.md`. Labeling rule and citations: `../research/round-trip-rule.md`.
+
+```bash
+cd /workspace/hackathon-eval
+.venv/bin/python families/round_trip/build.py 0 1          # worlds/round_trip_seed{0,1}.sqlite + tasks/round_trip__s{seed}_t{1..8}.json
+.venv/bin/python run_round_trip.py baselines --seeds 0,1   # flag_none, flag_every_reciprocal, naive_cycle_detector, oracle_labels
+.venv/bin/python run_round_trip.py run --backend bedrock --model us.anthropic.claude-opus-5-5 --label opus-5-5 --seeds 0,1
+.venv/bin/python run_round_trip.py run --backend openai --base-url https://nj277--revkit-qwen3-8b-server.us-east.modal.direct/v1 \
+    --api-key-env NONE --model qwen3-8b --label qwen3-8b-modal --seeds 0,1 --workers 4 --max-steps 25
+.venv/bin/python run_round_trip.py report                  # results/round_trip/RESULTS.md
+.venv/bin/python scripts/round_trip_chart.py               # results/round_trip_chart.png
+.venv/bin/python -m pytest -q tests
+```
+
+- **Family:** `families/round_trip/gen.py` is the seeded generator, with plant-time ground-truth labels. `plugin.py` has the tools, prompt, code grader and baselines.
+- **Agent tools:** `sql` (read-only, single SELECT) and `submit_audit(flags=[{invoice_id, non_revenue_amount}], adjusted_revenue)`.
+- **Pass rule:** dollars caught >= 90%, real dollars wrongly flagged <= 5%, and adjusted-revenue error <= 5%.
+- **Outputs:** traces in `results/round_trip/<model>/traces/`.
+
+---
+
 # revkit: harness for revenue-agent evals (infrastructure only)
 
 Status (Dec 5, 2026): **reusable infrastructure. The eval concept is still open.** The one task pair in `tasks/` (`example_proration`) is a smoke test for the plumbing, not the submission. An earlier concept ("commitment ledger": opt-outs, namesakes, approve/decline) was dropped as too close to Rox's examples. It's kept under `archive/commitment-ledger/` (20 tasks + results from 8 models) for reference only.

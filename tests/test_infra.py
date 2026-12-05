@@ -12,7 +12,7 @@ from revkit.world import World
 import run_eval
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TASKS = {json.load(open(f))["id"]: json.load(open(f)) for f in sorted(glob.glob(str(ROOT / "tasks" / "*.json")))}
+TASKS = {json.load(open(f))["id"]: json.load(open(f)) for f in sorted(glob.glob(str(ROOT / "tasks" / "example_*.json")))}
 PAIRS = sorted({t["pair_id"] for t in TASKS.values()})
 EX = TASKS["example_proration__A"]
 

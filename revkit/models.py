@@ -79,10 +79,15 @@ class BedrockChat:
                                              "inputSchema": {"json": t["function"]["parameters"]}}} for t in tools]}
         for attempt in range(6):
             try:
-                r = self.client.converse(modelId=self.model, system=system, messages=msgs, toolConfig=tool_cfg,
-                                         inferenceConfig={"temperature": self.temperature, "maxTokens": self.max_tokens})
+                cfg = {"maxTokens": self.max_tokens}
+                if not getattr(self, "no_temp", False):
+                    cfg["temperature"] = self.temperature
+                r = self.client.converse(modelId=self.model, system=system, messages=msgs, toolConfig=tool_cfg, inferenceConfig=cfg)
                 break
             except Exception as e:  # throttling etc.
+                if "temperature" in str(e):
+                    self.no_temp = True  # newer models (e.g. Claude 5.5) reject temperature
+                    continue
                 if attempt == 5 or "ValidationException" in type(e).__name__ + str(e)[:40]:
                     raise
                 time.sleep(2 ** attempt)
