@@ -40,7 +40,7 @@ Per revenue line, the non-revenue amount R is the cash the seller paid to its cu
 
 **What we excluded because experts would split:** earmarked equity investments (models put same-label odds at 50-65%), timing-only coincidences, tight cycles with no trace, FV within 3-25% of price, same-line swaps settled in cash. These are labeled INDETERMINATE and never scored.
 
-**Agreement check:** we gave the rule and scenarios to Claude Opus 5.5 and OpenAI GPT-6.2 Sol, each acting as a Big-4 partner (Codex CLI was not authenticated, so we used OpenAI's newest model on Bedrock), over four rounds, revising the rule after each. Final round (14 scenarios): both models matched the author's dollar label on 14/14 blind; sign-off 14/14 (Opus) and 13/14 (GPT; the exception is the multi-hop pass-through, which we flag as a convention). Earlier rounds found real holes (e.g. v1 let a timing-only swap through) and these are fixed. Limits: the author tuned the rule across rounds, the reviewers are LLMs, and no human CPA has signed off yet (TODO). Raw logs: `research/round-trip-crosscheck/`.
+**Agreement check:** we gave the rule and scenarios to Claude Opus 5.5 and OpenAI GPT-6.2 Sol, each acting as a Big-4 partner (Codex CLI was not authenticated, so we used OpenAI's newest model on Bedrock), over four rounds, revising the rule after each. Final round (14 scenarios): both models matched the author's dollar label on 14/14 blind; sign-off 14/14 (Opus) and 13/14 (GPT; the exception is the multi-hop pass-through, which we flag as a convention). Earlier rounds found real holes (e.g. an early rule draft let a timing-only swap through) and these are fixed. Limits: the author tuned the rule across rounds, the reviewers are LLMs, and no human CPA has signed off yet (TODO). Raw logs: `research/round-trip-crosscheck/`.
 
 ## Grader and metrics (pure code)
 For each audited company the grader knows the exact set of fake and real revenue lines and dollars.
@@ -59,18 +59,18 @@ For each audited company the grader knows the exact set of fake and real revenue
 All three fail every task (Results). An oracle that submits the labels passes 100%.
 
 ## How it maps to the judging criteria
-1. **Better than what exists:** see gap above. 2. **Expert-quality tasks:** each label follows ASC 606/IFRS 15 and was cross-checked by two independent model auditors; matters because revenue quality drives valuation. 3. **Trustworthy grader:** deterministic code, evidence stipulated, no LLM judge. 4. **Separates models:** on the standard tier, pass rates run from 0% (gpt-oss-120b, Qwen3-8B) to 100% (GPT-6.2 Sol, Opus 5.5). The hard tier splits the frontier: GPT-6.2 Sol 100%, Opus 5.5 83%, Sonnet 5.5 75%. All baselines score 0% on both tiers. 5. **Standard format:** SQLite worlds plus JSON tasks and a code grader on the `revkit` harness in this repo; reruns from a seed.
+1. **Better than what exists:** see gap above. 2. **Expert-quality tasks:** each label follows ASC 606/IFRS 15 and was cross-checked by two independent model auditors; matters because revenue quality drives valuation. 3. **Trustworthy grader:** deterministic code, evidence stipulated, no LLM judge. 4. **Separates models:** on the standard tier, pass rates run from 0% (gpt-oss-120b, Qwen3-8B) to 100% (GPT-6.2 Sol, Opus 5.5). The hard tier splits the frontier: GPT-6.2 Sol 100%, Opus 5.5 83%, Sonnet 5.5 75%. All baselines score 0% on both tiers. 5. **Standard format:** all 28 tasks (16 standard, 12 hard) are exported in Harbor format (`harbor/round_trip/`, passes `valk dataset check`) and published on the hosted Valkyrie platform as `round-trip/v1` in the disciples-evals org, so judges can rerun them; the answer key scores 28/28. The same tasks also run on the `revkit` harness in this repo and regenerate from a seed.
 
 ## Limitations
 - **Expert review:** so far only LLMs have reviewed the rule (four rounds with Opus 5.5 and GPT-6.2 Sol); no human CPA has signed off.
 - **Labels:** ground truth is computed at plant time from the planted structure using rule v4.
 - **Payment paths:** a "payment path" for indirect funding is the explicit `funded_from` chain. Background payments never carry one, so they cannot create indirect links. Opus's code review flagged that a stricter reading of rule 6 could call some background-adjacent lines indeterminate.
 - **Excluded cases:** equity bought for purchases, same-line nonmonetary swaps, and quarter-level timing are not tested. The equity decoy records only `independent_lead=1`, with no round price.
-- **Remaining fingerprints:** planted invoices tend to be larger (quantity up to ~30, versus at most 12 in the background). Planted never-provisioned amounts are rounded, though v3's noise orders are rounded too.
+- **Remaining fingerprints:** planted invoices tend to be larger (quantity up to ~30, versus at most 12 in the background). Planted never-provisioned amounts are rounded, though the noise orders are rounded too.
 - **Ceiling:** frontier models are near the top. A harder v4 would need more volume per target, deeper rings mixed with real hops, and partial deliveries.
 - **Sampling:** one sample per model per task.
 
-## Results (v3 world, seeds 0 and 1, 16 tasks; one run per model per task, Bedrock defaults; Dec 5 2026)
+## Results: standard tier (seeds 0 and 1, 16 tasks; one run per model per task, Bedrock defaults; Dec 5 2026)
 | Model / baseline | Pass rate | Fake $ caught | Real $ wrongly flagged | Mean adj. revenue error | Submitted |
 |---|---|---|---|---|---|
 | gpt-6.2-sol | 100% | 100.0% | 0.0% | 0.0% | 16/16 |
@@ -90,18 +90,14 @@ All three fail every task (Results). An oracle that submits the labels passes 10
   - Pass requires all three on that task: caught >= 90%, wrongly flagged <= 5%, error <= 5%.
 - **Chart:** `results/round_trip_chart.png`. Per-task rows and full traces are in `results/round_trip/<model>/`. The oracle (labels submitted as answers) scores 100%, which checks the grader end to end.
 - **What separates models:**
-  - Frontier closed models (GPT-6.2 Sol, Opus 5.5, Sonnet 5.5) nearly saturate v3. Their misses are a few wrongly flagged decoys and adjusted-revenue arithmetic.
+  - Frontier closed models (GPT-6.2 Sol, Opus 5.5, Sonnet 5.5) nearly saturate the standard tier. Their misses are a few wrongly flagged decoys and adjusted-revenue arithmetic.
   - Open models fail differently. gpt-oss-120b submits every time but misses most traced and partial fake revenue. Kimi K2.5 explores until the 40-step cap and submits on only a minority of tasks.
   - Every trivial baseline fails all 16 tasks. The naive cycle detector catches most of the fake dollars but flags most of the real revenue.
 - **Smaller and open models:**
   - qwen3-8b-modal is Qwen3-8B on Naijei's Modal vLLM endpoint (A10G), seed 0 only (8 tasks), thinking disabled and a 20-step cap. With thinking on, it was too slow to finish before the deadline.
   - Haiku 5.5 and Kimi K2.5 often ran out of the 40-step budget without submitting; a missing submission scores as a fail.
-- **Iteration history (honest):**
-  - v1: Opus caught 100% of fake dollars on seed 0. The `never_provisioned` and `funded_from` columns plus sequential IDs made planted rows easy to find; GPT literally queried `id >= <first planted id>`.
-  - v2: added decoys that reuse those signals legitimately and scrambled IDs and row order.
-  - v3: added 390 refunded never-provisioned noise orders and hardened the grader after an Opus code review.
-  - v2 results are archived in `results/round_trip/_v2/` (Opus 94%, Sonnet 75%, GPT 100%, Kimi 6%, gpt-oss 0% pass).
-- **The headline:** frontier models already do this well once the evidence is in a queryable ledger. The open and mid-size models we tested do not.
+- **Leak hardening:** early drafts leaked answers through sequential IDs and telltale status columns, so the final world scrambles IDs and row order, adds decoys that reuse the same signals legitimately, adds 390 refunded never-provisioned noise orders, and uses a grader hardened after an independent code review. All numbers above are from this final version.
+- **The headline:** on the standard tier, frontier models do this well once the evidence is in a queryable ledger, while the open and mid-size models we tested do not. The hard tier splits the frontier (see below).
 
 ## Hard tier (separate; standard-tier results above are unchanged)
 The hard tier keeps the same rule and grader, and still has no INDETERMINATE cases. Difficulty comes from finding evidence and doing the math:
